@@ -221,7 +221,9 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
  <ul class="shop" id="shopList"></ul>
  <p class="empty" id="shopEmpty">Listinn er tómur.</p>
  <div class="actions">
-  <button class="ghost" id="copyShop">Afrita lista</button>
+  <button class="ghost" id="copyShop">📋 Afrita lista</button>
+  <button class="ghost" id="mailShop">✉️ Senda í tölvupósti</button>
+  <button class="ghost" id="shareShop" hidden>📤 Deila</button>
   <button class="ghost" id="clearDone">Fjarlægja það sem er hakað</button>
   <button class="ghost" id="clearAll">Tæma lista</button>
  </div>
@@ -502,7 +504,19 @@ $('addItemForm').addEventListener('submit',e=>{
 });
 $('clearDone').onclick=()=>Promise.all(shop.filter(s=>s.done).map(s=>db.doc(SHOP+'/'+s.id).delete())).catch(()=>toast('Villa'));
 $('clearAll').onclick=()=>{if($('clearAll').dataset.sure){delete $('clearAll').dataset.sure;$('clearAll').textContent='Tæma lista';Promise.all(shop.map(s=>db.doc(SHOP+'/'+s.id).delete())).catch(()=>toast('Villa'))}else{$('clearAll').dataset.sure=1;$('clearAll').textContent='Ýttu aftur til að tæma'}};
-$('copyShop').onclick=async()=>{const t=shop.filter(s=>!s.done).map(s=>'• '+ingText(s)).join('\n');try{await navigator.clipboard.writeText(t);toast('Listinn afritaður')}catch(e){toast('Ekki tókst að afrita')}};
+function shopText(){
+ const left=[...shop].filter(s=>!s.done).sort((a,b)=>(a.t||0)-(b.t||0));
+ if(!left.length)return '';
+ return 'Innkaupalisti'+(prof?' – '+prof.name:'')+'\n\n'+left.map(s=>'• '+ingText(s)).join('\n');
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+$('copyShop').onclick=async()=>{const t=shopText();if(!t){toast('Listinn er tómur');return}toast(await copyText(t)?'Listinn afritaður – límdu hann hvar sem er':'Ekki tókst að afrita')};
+$('mailShop').onclick=()=>{const t=shopText();if(!t){toast('Listinn er tómur');return}location.href='mailto:?subject='+encodeURIComponent('Innkaupalisti'+(prof?' – '+prof.name:''))+'&body='+encodeURIComponent(t)};
+if(navigator.share)$('shareShop').hidden=false;
+$('shareShop').onclick=async()=>{const t=shopText();if(!t){toast('Listinn er tómur');return}try{await navigator.share({title:'Innkaupalisti',text:t})}catch(e){}};
 
 /* ---------- edit ---------- */
 function fillForm(r){
