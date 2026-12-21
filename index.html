@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Gochi+Hand&family=DM+Sans:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#1f1d1a);--card:light-dark(#ffffff,#2a2723);--ink:light-dark(#33302a,#f3ede2);--soft:light-dark(#6f6a5f,#bdb5a5);
---fennel:light-dark(#EBDEC0,#3b3528);--fern:light-dark(#768E78,#9fb7a1);--pista:light-dark(#C6C09C,#4d4a35);--honey:light-dark(#FCC88A,#5e4a2c);--peach:light-dark(#FCAC83,#5e3a2a);--peony:light-dark(#E79897,#6b3c3b);--line:light-dark(#ece3cf,#3a352d)}
+--bg:light-dark(#ffffff,#1c1a19);--card:light-dark(#ffffff,#262321);--ink:light-dark(#33302a,#f4eee6);--soft:light-dark(#6f6a5f,#b9b0a2);--on:light-dark(#33302a,#1c1a19);
+--fennel:light-dark(#EBDEC0,#3a342a);--fern:light-dark(#768E78,#8fa891);--pista:light-dark(#C6C09C,#a29d7c);--honey:light-dark(#FCC88A,#d4a76e);--peach:light-dark(#FCAC83,#d1906f);--peony:light-dark(#E79897,#b97a79);--line:light-dark(#ece3cf,#36312d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -17,7 +17,7 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;background:var(--fennel)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--fern);outline-offset:2px}
-.btn{background:var(--fern);color:light-dark(#fff,#1f1d1a)}
+.btn{background:var(--fern);color:light-dark(#fff,#1c1a19)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,16 +29,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 header{background:var(--peony);padding:22px 0 0;overflow:hidden}
 .top{display:flex;gap:18px;align-items:center;justify-content:space-between}
 header h1{font-family:"Gochi Hand","Young Serif",cursive;font-weight:400;font-size:clamp(60px,11vw,96px);line-height:.95}
-header p{margin:6px 0 0;color:var(--ink);opacity:.8}
+header{color:var(--on)}
+header p{margin:6px 0 0;color:var(--on);opacity:.8}
 header .def{font-family:"DM Sans",system-ui,sans-serif;font-size:16px;max-width:520px;opacity:.85}
 header .def b{font-weight:700;font-size:17px}
 .hero svg{width:clamp(140px,28vw,250px);height:auto;flex:none}
 nav{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
-nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:18px 18px 0 0}
-nav a[aria-current=page]{background:var(--bg)}
+nav a{flex:none;text-decoration:none;color:var(--on);font-weight:800;padding:12px 18px;border-radius:18px 18px 0 0}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .avs{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
-.count{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--fern);color:light-dark(#fff,#1f1d1a);font-size:13px;text-align:center}
+.count{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--fern);color:light-dark(#fff,#1c1a19);font-size:13px;text-align:center}
 </style>
 <header>
  <div class="wrap">
@@ -96,12 +97,12 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .search{width:100%;font-size:17px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .chip{min-height:38px;padding:0 14px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:15px}
-.chip[aria-pressed=true]{background:var(--honey);border-color:var(--honey)}
+.chip[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--on)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
 .rc{display:block;border:2px solid var(--line);text-decoration:none;color:var(--ink);background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line);transition:transform .15s}
 .rc:hover{transform:translateY(-3px)}
-.rc .art{position:relative;height:110px;display:grid;place-items:center;font-family:"Young Serif",serif;font-size:56px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15)}
-.tbadge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:light-dark(#fff,#2a2723);color:var(--ink);font:700 13px/1.3 Nunito,system-ui,sans-serif;text-shadow:none}
+.rc .art{position:relative;height:110px;display:grid;place-items:center;font-family:"Young Serif",serif;font-size:56px;color:light-dark(#fff,#1c1a19);text-shadow:light-dark(0 1px 2px rgba(0,0,0,.15),none)}
+.tbadge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:light-dark(#fff,#1c1a19);color:var(--ink);font:700 13px/1.3 Nunito,system-ui,sans-serif;text-shadow:none}
 .tbadge svg{width:15px;height:15px}
 .rc .body{padding:14px 16px 16px}
 .rc h3{font-size:22px}
@@ -126,10 +127,10 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .fact{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:light-dark(#faf6ec,#26231e);font-weight:700}
 .fact small{display:block;font-size:12px;font-weight:600;color:var(--soft);line-height:1.1}
 .fact svg{width:22px;height:22px;flex:none}
-.tag{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:light-dark(#C98065,#9a5c46);color:#fff}
+.tag{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:light-dark(#C98065,#b8735c);color:light-dark(#fff,#1c1a19)}
 .serv{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.step{display:flex;align-items:center;background:light-dark(#F1D77E,#6b5a24);border-radius:99px;padding:4px}
-.step button{width:44px;padding:0;background:var(--card);font-size:22px}
+.step{display:flex;align-items:center;background:light-dark(#F1D77E,#d4b867);color:var(--on);border-radius:99px;padding:4px}
+.step button{width:44px;padding:0;background:var(--card);color:var(--ink);font-size:22px}
 .step output{min-width:92px;text-align:center;font-weight:800}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:18px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -146,24 +147,24 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .ref{font-weight:800;background:var(--fennel);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:800}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--honey);color:var(--on);display:grid;place-items:center;font-weight:800}
 .flowbox{margin-top:18px;max-width:780px}
 .grp{background:light-dark(#faf6ec,#26231e);border-radius:18px;padding:4px 18px;margin:0 0 16px 52px}
 .grp li:last-child label{border:0}
 .fstep{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0}
-.fstep .num{width:36px;height:36px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:800}
+.fstep .num{width:36px;height:36px;border-radius:50%;background:var(--honey);color:var(--on);display:grid;place-items:center;font-weight:800}
 .fstep p{margin:5px 0 0}
 @media(max-width:600px){.grp{margin-left:0}}
-.note{margin-top:18px;max-width:780px;padding:14px 16px;border-radius:16px;background:var(--peach)}
+.note{margin-top:18px;max-width:780px;padding:14px 16px;border-radius:16px;background:var(--peach);color:var(--on)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .ghost{background:var(--card);border:2px solid var(--line)}
-#toShop{background:light-dark(#D8EFD6,#3d5440);color:var(--ink)}
+#toShop{background:light-dark(#D8EFD6,#a9c4a6);color:var(--on)}
 .pick{margin-top:16px;padding:18px 20px;border-radius:20px;background:light-dark(#faf6ec,#26231e)}
 .pick h3{font-size:22px;margin-bottom:6px}
 .pick .all{display:flex;gap:12px;align-items:center;padding:10px 0;font-weight:800;border-bottom:2px solid var(--line);cursor:pointer}
 .pick .all input{width:22px;height:22px;accent-color:var(--fern)}
 .hint{font-size:14px;color:var(--soft);margin:10px 0 0}
-.pan{background:var(--pista)!important;color:var(--ink)!important}
+.pan{background:var(--pista)!important;color:var(--on)!important}
 .confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:14px;border-radius:16px;background:var(--peach)}
 </style>
 <section id="v-recipe" hidden aria-live="polite">
@@ -264,7 +265,7 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 #v-pan{padding:22px 0 70px}
 #v-pan h2{font-size:clamp(32px,5vw,44px)}
 .pchips{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px}
-.pchip{display:inline-flex;align-items:center;gap:4px;padding-left:16px;border-radius:99px;background:var(--pista);font-weight:700}
+.pchip{display:inline-flex;align-items:center;gap:4px;padding-left:16px;border-radius:99px;background:var(--pista);color:var(--on);font-weight:700}
 .pchip button{background:none;min-width:40px;padding:0 10px;font-size:18px}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sugg button{min-height:36px;font-size:14px;background:var(--card);border:2px dashed var(--line)}
