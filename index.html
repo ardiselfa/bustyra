@@ -84,7 +84,6 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
    <a href="#uppskriftir" id="n-list">Uppskriftir</a>
    <a href="#innkaup" id="n-shop">Innkaupalisti<span class="count" id="shopCount">0</span></a>
    <a href="#burid" id="n-pan">Búrið</a>
-   <a href="#ny" id="n-new">+ Ný uppskrift</a>
    <a href="#notendur" id="n-prof" class="who">Veldu notanda</a>
   </nav>
  </div>
@@ -94,6 +93,10 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 
 <style>
 #v-list{padding:22px 0 60px}
+.lhead{display:flex;gap:10px;align-items:stretch}
+.lhead .search{flex:1}
+.newbtn{display:inline-flex;align-items:center;flex:none;text-decoration:none;border-radius:16px;padding:0 20px;font-weight:800;white-space:nowrap}
+@media(max-width:480px){.lhead{flex-wrap:wrap}.newbtn{width:100%;justify-content:center;min-height:48px}}
 .search{width:100%;font-size:17px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .chip{min-height:38px;padding:0 14px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:15px}
@@ -110,7 +113,7 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .empty{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;text-align:center;color:var(--soft)}
 </style>
 <section id="v-list" aria-label="Uppskriftir">
- <input class="search" id="q" type="search" placeholder="Leita að uppskrift eða hráefni…" aria-label="Leita">
+ <div class="lhead"><input class="search" id="q" type="search" placeholder="Leita að uppskrift eða hráefni…" aria-label="Leita"><a class="btn newbtn" href="#ny">+ Ný uppskrift</a></div>
  <div class="chips" id="tags"></div>
  <div class="grid" id="grid"></div>
  <p class="empty" id="listMsg">Sæki uppskriftir…</p>
@@ -552,7 +555,6 @@ function route(){
  for(const v of['list','recipe','shop','edit','pan','prof'])$('v-'+v).hidden=v!==view;
  $('n-list').toggleAttribute('aria-current',view==='list'||view==='recipe');if(view==='list'||view==='recipe')$('n-list').setAttribute('aria-current','page');
  view==='shop'?$('n-shop').setAttribute('aria-current','page'):$('n-shop').removeAttribute('aria-current');
- view==='edit'&&!editingFromRoute(h)?$('n-new').setAttribute('aria-current','page'):$('n-new').removeAttribute('aria-current');
  if(view==='recipe'){cur=recipes.find(r=>r.id===h.slice(2))||null;if(cur)renderRecipe();else if(recipes.length)$('rTitle').textContent='Uppskrift fannst ekki'}
  if(view==='edit'&&location.hash!==route.lastEdit){route.lastEdit=location.hash;fillForm(h.startsWith('breyta-')?recipes.find(r=>r.id===h.slice(7)):null)}
  if(view!=='edit')route.lastEdit='';
