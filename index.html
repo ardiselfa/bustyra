@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bústýra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Gochi+Hand&family=DM+Sans:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1f1d1a);--card:light-dark(#ffffff,#2a2723);--ink:light-dark(#33302a,#f3ede2);--soft:light-dark(#6f6a5f,#bdb5a5);
+--fennel:light-dark(#EBDEC0,#3b3528);--fern:light-dark(#768E78,#9fb7a1);--pista:light-dark(#C6C09C,#4d4a35);--honey:light-dark(#FCC88A,#5e4a2c);--peach:light-dark(#FCAC83,#5e3a2a);--peony:light-dark(#E79897,#6b3c3b);--line:light-dark(#ece3cf,#3a352d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;background:var(--fennel)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--fern);outline-offset:2px}
+.btn{background:var(--fern);color:light-dark(#fff,#1f1d1a)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--peony);padding:22px 0 0;overflow:hidden}
+.top{display:flex;gap:18px;align-items:center;justify-content:space-between}
+header h1{font-family:"Gochi Hand","Young Serif",cursive;font-weight:400;font-size:clamp(60px,11vw,96px);line-height:.95}
+header p{margin:6px 0 0;color:var(--ink);opacity:.8}
+header .def{font-family:"DM Sans",system-ui,sans-serif;font-size:16px;max-width:520px;opacity:.85}
+header .def b{font-weight:700;font-size:17px}
+.hero svg{width:clamp(140px,28vw,250px);height:auto;flex:none}
+nav{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:18px 18px 0 0}
+nav a[aria-current=page]{background:var(--bg)}
+nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
+.avs{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.count{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--fern);color:light-dark(#fff,#1f1d1a);font-size:13px;text-align:center}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top hero">
+   <div>
+    <h1>Bústýra</h1>
+    <p class="def"><b>bú·stýra</b>, -u, -ur <i>kv.</i> — ráðskona, húsfreyja; sú sem veit alltaf hvað er í matinn</p>
+   </div>
+   <svg viewBox="0 0 200 150" aria-hidden="true">
+    <path d="M150 84c-6-8 6-12 0-20M162 80c-6-8 6-12 0-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M62 148L76 72H124L138 148Z" fill="#768E78"/>
+    <rect x="78" y="50" width="44" height="32" rx="10" fill="#768E78"/>
+    <path d="M82 80H118L126 142H74Z" fill="#fff"/>
+    <path d="M80 80H120" stroke="#FCC88A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="95" y="40" width="10" height="12" fill="#F6D9C4"/>
+    <path d="M88 52Q100 60 112 52L108 48H92Z" fill="#fff"/>
+    <path d="M100 58L90 53L92 66Z M100 58L110 53L108 66Z" fill="#C98065"/>
+    <circle cx="84" cy="34" r="4" fill="#33302a"/><circle cx="84" cy="42" r="3.5" fill="#33302a"/>
+    <circle cx="116" cy="34" r="4" fill="#33302a"/><circle cx="116" cy="42" r="3.5" fill="#33302a"/>
+    <circle cx="100" cy="28" r="17" fill="#F6D9C4"/>
+    <path d="M83 28Q82 10 100 10Q118 10 117 28Q112 18 100 18Q88 18 83 28Z" fill="#33302a"/>
+    <path d="M93 14Q104 2 117 10Q116 15 93 15Z" fill="#33302a"/>
+    <path d="M116 12Q126 16 124 30" fill="none" stroke="#33302a" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="120" y="28" width="8" height="7" rx="1.5" fill="#FCC88A"/>
+    <path d="M121 35L118 50M124 35V51M127 35L130 50" stroke="#33302a" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="94" cy="28" r="2" fill="#33302a"/><circle cx="106" cy="28" r="2" fill="#33302a"/>
+    <circle cx="90" cy="34" r="3.5" fill="#FCAC83" opacity=".8"/><circle cx="110" cy="34" r="3.5" fill="#FCAC83" opacity=".8"/>
+    <path d="M96 35Q100 39 104 35" fill="none" stroke="#33302a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M80 58Q66 78 74 100" stroke="#768E78" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M120 58Q138 66 140 84" stroke="#768E78" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M128 104L150 62" stroke="#C98065" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="152" cy="58" rx="7" ry="5" fill="#C98065" transform="rotate(-25 152 58)"/>
+    <circle cx="141" cy="86" r="5" fill="#F6D9C4"/>
+    <rect x="64" y="108" width="12" height="8" rx="4" fill="#C98065"/><rect x="164" y="108" width="12" height="8" rx="4" fill="#C98065"/>
+    <rect x="72" y="100" width="96" height="40" rx="10" fill="#FCC88A"/>
+    <rect x="72" y="118" width="96" height="7" fill="#FCAC83"/>
+    <ellipse cx="120" cy="100" rx="50" ry="7" fill="#C98065"/>
+    <circle cx="74" cy="104" r="5" fill="#F6D9C4"/>
+   </svg>
+  </div>
+  <nav aria-label="Valmynd">
+   <a href="#uppskriftir" id="n-list">Uppskriftir</a>
+   <a href="#innkaup" id="n-shop">Innkaupalisti<span class="count" id="shopCount">0</span></a>
+   <a href="#burid" id="n-pan">Búrið</a>
+   <a href="#ny" id="n-new">+ Ný uppskrift</a>
+   <a href="#notendur" id="n-prof" class="who">Veldu notanda</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<style>
+#v-list{padding:22px 0 60px}
+.search{width:100%;font-size:17px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.chip{min-height:38px;padding:0 14px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--honey);border-color:var(--honey)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.rc{display:block;border:2px solid var(--line);text-decoration:none;color:var(--ink);background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.rc:hover{transform:translateY(-3px)}
+.rc .art{position:relative;height:110px;display:grid;place-items:center;font-family:"Young Serif",serif;font-size:56px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tbadge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:light-dark(#fff,#2a2723);color:var(--ink);font:700 13px/1.3 Nunito,system-ui,sans-serif;text-shadow:none}
+.tbadge svg{width:15px;height:15px}
+.rc .body{padding:14px 16px 16px}
+.rc h3{font-size:22px}
+.rc small{color:var(--soft);font-size:14px}
+.empty{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;text-align:center;color:var(--soft)}
+</style>
+<section id="v-list" aria-label="Uppskriftir">
+ <input class="search" id="q" type="search" placeholder="Leita að uppskrift eða hráefni…" aria-label="Leita">
+ <div class="chips" id="tags"></div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="listMsg">Sæki uppskriftir…</p>
+</section>
+
+<style>
+#v-recipe{padding:22px 0 70px}
+.back{background:none;padding:0;color:var(--ink)}
+.rhead{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:24px;margin-top:8px}
+.rhead h2{font-size:clamp(32px,5.5vw,48px)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.facts:empty{display:none}
+.fact{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:light-dark(#faf6ec,#26231e);font-weight:700}
+.fact small{display:block;font-size:12px;font-weight:600;color:var(--soft);line-height:1.1}
+.fact svg{width:22px;height:22px;flex:none}
+.tag{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:light-dark(#C98065,#9a5c46);color:#fff}
+.serv{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;background:light-dark(#F1D77E,#6b5a24);border-radius:99px;padding:4px}
+.step button{width:44px;padding:0;background:var(--card);font-size:22px}
+.step output{min-width:92px;text-align:center;font-weight:800}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:18px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px}
+.box h3{font-size:26px;margin-bottom:10px}
+.ing{list-style:none;margin:0;padding:0}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.ing input{width:22px;height:22px;accent-color:var(--fern);flex:none;margin-top:2px}
+
+.ing b{font-weight:800}
+.ing .ih{font-family:"Young Serif",serif;font-size:19px;padding:16px 0 4px;color:var(--fern)}
+.ing .ih:first-child{padding-top:0}
+.nb{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--fennel);color:var(--soft)}
+.ref{font-weight:800;background:var(--fennel);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:800}
+.flowbox{margin-top:18px;max-width:780px}
+.grp{background:light-dark(#faf6ec,#26231e);border-radius:18px;padding:4px 18px;margin:0 0 16px 52px}
+.grp li:last-child label{border:0}
+.fstep{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0}
+.fstep .num{width:36px;height:36px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:800}
+.fstep p{margin:5px 0 0}
+@media(max-width:600px){.grp{margin-left:0}}
+.note{margin-top:18px;max-width:780px;padding:14px 16px;border-radius:16px;background:var(--peach)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ghost{background:var(--card);border:2px solid var(--line)}
+#toShop{background:light-dark(#D8EFD6,#3d5440);color:var(--ink)}
+.pick{margin-top:16px;padding:18px 20px;border-radius:20px;background:light-dark(#faf6ec,#26231e)}
+.pick h3{font-size:22px;margin-bottom:6px}
+.pick .all{display:flex;gap:12px;align-items:center;padding:10px 0;font-weight:800;border-bottom:2px solid var(--line);cursor:pointer}
+.pick .all input{width:22px;height:22px;accent-color:var(--fern)}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+.pan{background:var(--pista)!important;color:var(--ink)!important}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:14px;border-radius:16px;background:var(--peach)}
+</style>
+<section id="v-recipe" hidden aria-live="polite">
+ <button class="back" id="backBtn">← Allar uppskriftir</button>
+ <div class="rhead">
+  <h2 id="rTitle"></h2>
+  <div class="tagrow" id="rTags"></div>
+  <div class="facts" id="rFacts"></div>
+  <div class="serv">
+   <span>Magn fyrir</span>
+   <div class="step"><button id="minus" aria-label="Færri">−</button><output id="srvOut"></output><button id="plus" aria-label="Fleiri">+</button></div>
+   <small id="baseNote" style="color:var(--soft)"></small>
+  </div>
+  <div class="actions">
+   <button class="btn" id="toShop">🛒 Stofna innkaupalista</button>
+   <button class="ghost" id="editBtn">Breyta</button>
+   <button class="ghost" id="delBtn">Eyða</button>
+  </div>
+  <div class="pick" id="pick" hidden>
+   <h3>Hvað viltu setja á listann?</h3>
+   <label class="all"><input type="checkbox" id="pickAll"><span>Allt</span></label>
+   <ul class="ing" id="pickList"></ul>
+   <p class="hint">Það sem þú átt til eða er í búrinu er ekki valið. Hakaðu við það ef þú vilt samt kaupa það.</p>
+   <div class="actions"><button class="btn" id="pickGo">Setja á listann</button><button class="ghost" id="pickNo">Hætta við</button></div>
+  </div>
+  <div class="confirm" id="delConfirm" hidden><span>Eyða þessari uppskrift fyrir fullt og allt?</span><button class="btn" id="delYes">Já, eyða</button><button class="ghost" id="delNo">Hætta við</button></div>
+ </div>
+ <div class="cols" id="rCols">
+  <div class="box"><h3>Hráefni</h3><ul class="ing" id="rIng"></ul></div>
+  <div class="box"><h3>Aðferð</h3><ol class="steps" id="rSteps"></ol></div>
+ </div>
+ <div class="box flowbox" id="rFlow" hidden></div>
+ <div class="note" id="rNote" hidden></div>
+</section>
+
+<style>
+#v-shop{padding:22px 0 70px}
+#v-shop h2{font-size:clamp(32px,5vw,44px)}
+.addrow{display:flex;gap:8px;margin:16px 0}
+.addrow input{flex:1;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.shop{list-style:none;padding:0;margin:0;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:8px 20px}
+.shop li{display:flex;align-items:center;gap:12px;border-bottom:1px dashed var(--line)}
+.shop li:last-child{border:0}
+.shop label{flex:1;display:flex;gap:14px;align-items:center;padding:13px 0;cursor:pointer}
+.shop input{width:24px;height:24px;accent-color:var(--fern);flex:none}
+.shop input:checked+span{text-decoration:line-through;opacity:.45}
+.shop small{display:block;color:var(--soft);font-size:13px}
+.x{background:none;padding:0 8px;min-width:44px;color:var(--soft);font-size:20px}
+</style>
+<section id="v-shop" hidden>
+ <h2>Innkaupalisti</h2>
+ <p style="color:var(--soft);margin:6px 0 0">Opnaðu uppskrift, veldu fjölda manns og ýttu á „Setja á innkaupalista“. Sömu hráefnin leggjast saman. Hver notandi á sinn eigin lista.</p>
+ <form class="addrow" id="addItemForm"><input id="newItem" placeholder="Bæta við vöru, t.d. 1 l mjólk" aria-label="Ný vara"><button class="btn">Bæta við</button></form>
+ <ul class="shop" id="shopList"></ul>
+ <p class="empty" id="shopEmpty">Listinn er tómur.</p>
+ <div class="actions">
+  <button class="ghost" id="copyShop">Afrita lista</button>
+  <button class="ghost" id="clearDone">Fjarlægja það sem er hakað</button>
+  <button class="ghost" id="clearAll">Tæma lista</button>
+ </div>
+</section>
+
+<style>
+#v-edit{padding:22px 0 70px}
+#v-edit h2{font-size:clamp(32px,5vw,44px);margin-bottom:14px}
+.form{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:800}
+.form input,.form textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px;font-weight:400}
+.form textarea{min-height:200px;line-height:1.5}
+.form small{font-weight:400;color:var(--soft)}
+.scan{margin-bottom:16px}
+.scanbtn{display:flex;gap:16px;align-items:center;cursor:pointer;padding:18px 20px;border-radius:22px;border:2px dashed var(--fern);background:light-dark(#f3f7f2,#232a24)}
+.scanbtn>span:first-child{font-size:32px}
+.scanbtn small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.scanmsg{margin:10px 4px 0;font-weight:700;color:var(--fern)}
+.scanmsg:empty{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-edit" hidden>
+ <h2 id="editTitle">Ný uppskrift</h2>
+ <form class="form" id="recForm">
+  <label>Heiti<input id="fTitle" required placeholder="t.d. Pönnukökur ömmu"></label>
+  <div class="two">
+   <label>Fyrir hve marga<input id="fServ" type="number" min="1" value="4" inputmode="numeric"></label>
+   <label>Flokkar <small>aðskildir með kommu</small><input id="fTags" placeholder="t.d. Kökur, Sætt"></label>
+  </div>
+  <div class="two"><label>Eldunartími <small>valfrjálst, t.d. 45 mín</small><input id="fTime" placeholder="t.d. 45 mín"></label><label>Hitastig á ofni <small>valfrjálst, t.d. 180°C blástur</small><input id="fOven" placeholder="t.d. 180°C"></label></div>
+  <label>Uppskrift
+   <small>Hráefni byrja á bandstriki, t.d. „- 400 gr. rjómaostur“. Aðrar línur eru skref í aðferðinni. Skrifaðu lýsinguna fyrst og svo hráefnin sem hún notar fyrir neðan, eða öll hráefnin efst ef þú vilt hefðbundna uppsetningu. Stjarna aftast þýðir „á til, þarf ekki að kaupa“, t.d. „- 1 tsk salt *“ (vatn merkist sjálfkrafa). Lína sem endar á tvípunkti verður millifyrirsögn, t.d. „Sósa:“. Hráefni í hornklofa inni í skrefi sýnir magnið, t.d. „Bætið [rjómaostur] út í“.</small>
+   <textarea id="fBody" style="min-height:340px" placeholder="Kjúklingurinn skorinn í bita og steiktur.&#10;- 4 kjúklingabringur&#10;Allt sett í pott og látið malla.&#10;- 1 púrrulaukur&#10;- 5 dl vatn"></textarea></label>
+  <label>Athugasemd <small>valfrjálst</small><input id="fNote" placeholder="t.d. Betri daginn eftir"></label>
+  <div class="actions"><button class="btn" id="saveBtn">Vista uppskrift</button><button type="button" class="ghost" id="cancelEdit">Hætta við</button></div>
+ </form>
+</section>
+
+<style>
+#v-pan{padding:22px 0 70px}
+#v-pan h2{font-size:clamp(32px,5vw,44px)}
+.pchips{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px}
+.pchip{display:inline-flex;align-items:center;gap:4px;padding-left:16px;border-radius:99px;background:var(--pista);font-weight:700}
+.pchip button{background:none;min-width:40px;padding:0 10px;font-size:18px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugg button{min-height:36px;font-size:14px;background:var(--card);border:2px dashed var(--line)}
+</style>
+<style>
+#v-prof{padding:40px 0 80px;text-align:center}
+#v-prof h2{font-size:clamp(32px,5vw,44px)}
+.pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:28px 0}
+.pf{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pfb{background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:10px;border-radius:24px}
+.av{width:110px;height:110px;border-radius:26px;display:grid;place-items:center;font-family:"Gochi Hand",cursive;font-size:56px;color:#fff;transition:transform .15s}
+.pfb:hover .av{transform:scale(1.05)}
+.av.add{background:var(--card);border:3px dashed var(--line);color:var(--soft)}
+.pn{font-weight:800}
+.pdel{min-height:36px;font-size:14px;background:var(--peony)}
+.padd{display:flex;gap:8px;justify-content:center;max-width:420px;margin:0 auto 20px}
+.padd input{flex:1;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:16px}
+</style>
+<section id="v-prof" hidden>
+ <h2>Hver er að elda?</h2>
+ <p style="color:var(--soft);margin:8px 0 0">Hver notandi á sinn eigin innkaupalista og búr. Uppskriftirnar eru sameiginlegar.</p>
+ <div class="pgrid" id="profGrid"></div>
+ <form class="padd" id="profAdd" hidden><input id="profName" placeholder="Nafn, t.d. Iða" aria-label="Nafn notanda"><button class="btn">Búa til</button></form>
+ <button class="ghost" id="profManage" hidden>Stjórna notendum</button>
+</section>
+
+<section id="v-pan" hidden>
+ <h2>Búrið</h2>
+ <p style="color:var(--soft);margin:6px 0 0">Það sem þú átt alltaf til. Hráefni með sama orði fá sjálfkrafa hak í uppskriftunum og fara ekki sjálfkrafa á innkaupalistann. Hvert búr tilheyrir þeim notanda sem er valinn.</p>
+ <form class="addrow" id="panForm"><input id="panNew" list="panList" placeholder="t.d. salt, pipar, hveiti" aria-label="Bæta í búrið"><datalist id="panList"></datalist><button class="btn">Bæta við</button></form>
+ <div class="pchips" id="panChips"></div>
+ <p class="empty" id="panEmpty">Búrið er tómt.</p>
+ <div id="panSuggWrap" hidden><p style="color:var(--soft);margin:20px 0 0;font-weight:700">Úr uppskriftunum þínum, smelltu til að bæta við:</p><div class="sugg" id="panSugg"></div></div>
+</section>
+
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<div id="toast" role="status"></div>
+
+<!-- ====== FIREBASE: límdu stillingarnar þínar hér (Project settings > Your apps > Web app) ====== -->
+<script>
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCyDR32XmmK-xdLCi8AI00alED8V7JeZkM",
+  authDomain: "bustyra.firebaseapp.com",
+  projectId: "bustyra",
+  storageBucket: "bustyra.firebasestorage.app",
+  messagingSenderId: "188017465310",
+  appId: "1:188017465310:web:74417dd94767621305ef4f"
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['var(--peony)','var(--pista)','var(--peach)','var(--honey)','var(--fern)'];
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const UNITS=['gr.','gr','g','kg','dl','ml','cl','l','tsk','tsk.','msk','msk.','bolli','bollar','bolla','peli','pela','pelar','flaska','flöskur','dós','dósir','pakki','pakkar','pakka','poki','pokar','stk','stk.','klípa','búnt','sneið','sneiðar','lítri','lítrar','rif'];
+
+let pantry=[];
+const slug=t=>String(t).toLowerCase().replace(/þ/g,'th').replace(/æ/g,'ae').replace(/ð/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const words=n=>' '+String(n).toLowerCase().split(/[^a-z0-9áéíóúýþæöð]+/).filter(Boolean).join(' ')+' ';
+const inPan=i=>pantry.some(p=>words(i.n).includes(' '+p.n.toLowerCase().trim()+' '));
+const have=i=>i.nb||inPan(i);
+let profiles=[],prof=null,unsubs=[],managing=false,legacy=[],isOwner=false;
+const PCOL=['#768E78','#C98065','#E79897','#FCAC83','#C6C09C','#FCC88A'];
+const LS='bustyra-profile';
+let SHOP=null,PAN=null,db=null,recipes=[],shop=[],tag='',srv={},cur=null,editing=null;
+
+function parseNum(t){
+ t=t.replace(',','.').replace('½','.5').replace('¼','.25').replace('¾','.75').replace(/\s+/g,'');
+ if(t.includes('/')){const[a,b]=t.split('/');return +a/+b}
+ return parseFloat(t.startsWith('.')?'0'+t:t);
+}
+const NOBUY=/^(kalt |heitt |volgt |sjóðandi )?vatn$/i;
+function parseIng(line){
+ line=line.trim();if(!line)return null;
+ if(/:$/.test(line))return{h:line.slice(0,-1).trim()};
+ let nb=false;if(/\s\*$/.test(line)||line==='*'){nb=true;line=line.replace(/\s*\*$/,'').trim()}
+ const p=parseIng0(line);if(nb||NOBUY.test(p.n))p.nb=true;return p;
+}
+function parseIng0(line){
+ const m=line.match(/^(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?\s*[½¼¾]?|[½¼¾])\s+(.*)$/);
+ if(!m)return{q:null,u:'',n:line};
+ let q=parseNum(m[1]),rest=m[2],u='';
+ const w=rest.split(/\s+/)[0];
+ if(UNITS.includes(w.toLowerCase())){u=w;rest=rest.slice(w.length).trim()}
+ return{q,u,n:rest};
+}
+function fmt(x){
+ if(x==null||isNaN(x))return'';
+ if(x>=100)return String(Math.round(x/5)*5);
+ if(x>=10)return String(Math.round(x));
+ if(Math.abs(x*4-Math.round(x*4))>0.06)return String(Math.round(x*10)/10).replace('.',',');
+ const r=Math.round(x*4)/4,w=Math.floor(r),f=r-w;
+ const fr={0.25:'¼',0.5:'½',0.75:'¾'}[f]||'';
+ return w===0?(fr||'¼'):(w+(fr?' '+fr:''));
+}
+const isIng=i=>i&&!i.h;
+const itemsOf=r=>r.items||[...(r.ingredients||[]).map(i=>i.h?{t:'h',h:i.h}:{t:'i',...i}),...(r.steps||[]).map(x=>({t:'s',s:x}))];
+const ingsOf=r=>itemsOf(r).filter(x=>x.t==='i');
+const numStr=q=>String(Math.round(q*1000)/1000).replace('.',',');
+const ingLine=i=>'- '+[i.q!=null?numStr(i.q):'',i.u,i.n].filter(Boolean).join(' ')+(i.nb&&!NOBUY.test(i.n)?' *':'');
+const ingText=(i,f=1)=>[i.q!=null?fmt(i.q*f):'',i.u,i.n].filter(Boolean).join(' ');
+
+function stepHTML(s,f,r){
+ return String(s).split(/\[([^\]]+)\]/).map((p,k)=>{
+  if(k%2===0)return esc(p);
+  let x=parseIng0(p.trim());
+  if(x.q==null){const L=ingsOf(r),k=x.n.toLowerCase();const m=L.find(i=>i.n.toLowerCase()===k)||L.find(i=>i.n.toLowerCase().includes(k));if(m)x=m}
+  return '<b class="ref">'+esc(ingText(x,f))+'</b>';
+ }).join('');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- list ---------- */
+function renderList(){
+ const all=[...new Set(recipes.flatMap(r=>r.tags||[]))].sort((a,b)=>a.localeCompare(b,'is'));
+ $('tags').innerHTML=['',...all].map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${t===tag}">${t?esc(t):'Allt'}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ const list=recipes.filter(r=>(!tag||(r.tags||[]).includes(tag))&&(!q||(r.title+' '+(r.tags||[]).join(' ')+' '+ingsOf(r).map(i=>i.n).join(' ')).toLowerCase().includes(q)))
+  .sort((a,b)=>a.title.localeCompare(b.title,'is'));
+ $('grid').innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><div class="art" style="background:${PAL[hash(r.id)%PAL.length]}">${esc(r.title.trim()[0]||'?')}${r.time?`<span class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg>${esc(r.time)}</span>`:''}</div><div class="body"><h3>${esc(r.title)}</h3><small>${r.servings?esc(r.servings)+' manns · ':''}${ingsOf(r).length} hráefni${(r.tags||[]).length?' · '+esc(r.tags.join(', ')):''}</small></div></a>`).join('');
+ const msg=$('listMsg');
+ if(!db&&!recipes.length)return;
+ msg.hidden=list.length>0;
+ msg.textContent=recipes.length?'Engin uppskrift passar við leitina.':'Engar uppskriftir enn. Ýttu á „+ Ný uppskrift“ til að byrja.';
+}
+$('q').addEventListener('input',renderList);
+$('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;tag=b.dataset.tag===tag?'':b.dataset.tag;renderList()});
+
+/* ---------- recipe ---------- */
+function renderRecipe(){
+ const r=cur;if(!r)return;
+ const base=r.servings||1,n=srv[r.id]??base,f=n/base;
+ $('rTitle').textContent=r.title;
+ $('rTags').innerHTML=(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+ const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="#768E78" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>';
+ const OVN='<svg viewBox="0 0 24 24" fill="none" stroke="#C98065" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><rect x="7" y="12" width="10" height="5" rx="1"/></svg>';
+ $('rFacts').innerHTML=(r.time?`<span class="fact">${CLK}<span><small>Eldunartími</small>${esc(r.time)}</span></span>`:'')+(r.oven?`<span class="fact">${OVN}<span><small>Ofn</small>${esc(r.oven)}</span></span>`:'');
+ $('srvOut').textContent=n+(n===1?' mann':' manns');
+ $('baseNote').textContent=n!==base?`(upprunalega fyrir ${base})`:'';
+ const its=itemsOf(r);
+ const li=(i,k)=>i.t==='h'?`<li class="ih">${esc(i.h)}</li>`:`<li><label><input type="checkbox" id="ing-${k}" ${have(i)?'checked':''}><span>${i.q!=null?'<b>'+esc(fmt(i.q*f))+(i.u?' '+esc(i.u):'')+'</b> ':''}${esc(i.n)}${i.nb?' <em class="nb">á til</em>':inPan(i)?' <em class="nb pan">í búrinu</em>':''}</span></label></li>`;
+ const firstS=its.findIndex(x=>x.t==='s'),lastI=its.map(x=>x.t!=='s').lastIndexOf(true);
+ const classic=firstS<0||lastI<firstS;
+ $('rCols').hidden=!classic;$('rFlow').hidden=classic;
+ if(classic){
+  $('rIng').innerHTML=its.map((x,k)=>x.t==='s'?'':li(x,k)).join('');
+  $('rSteps').innerHTML=its.filter(x=>x.t==='s').map(x=>`<li><span>${stepHTML(x.s,f,r)}</span></li>`).join('');
+ }else{
+  let h='',grp='',n=0;
+  const flush=()=>{if(grp)h+=`<ul class="ing grp">${grp}</ul>`;grp=''};
+  its.forEach((x,k)=>{if(x.t==='s'){flush();h+=`<div class="fstep"><span class="num">${++n}</span><p>${stepHTML(x.s,f,r)}</p></div>`}else grp+=li(x,k)});
+  flush();$('rFlow').innerHTML=h;
+ }
+ $('rNote').hidden=!r.note;$('rNote').textContent=r.note||'';
+ $('delConfirm').hidden=true;
+}
+$('minus').onclick=()=>{if(!cur)return;srv[cur.id]=Math.max(1,(srv[cur.id]??cur.servings)-1);renderRecipe()};
+$('plus').onclick=()=>{if(!cur)return;srv[cur.id]=(srv[cur.id]??cur.servings)+1;renderRecipe()};
+$('backBtn').onclick=()=>location.hash='uppskriftir';
+$('editBtn').onclick=()=>location.hash='breyta-'+cur.id;
+$('delBtn').onclick=()=>$('delConfirm').hidden=false;
+$('delNo').onclick=()=>$('delConfirm').hidden=true;
+$('delYes').onclick=async()=>{try{await db.doc('recipes/'+cur.id).delete();toast('Uppskrift eytt');location.hash='uppskriftir'}catch(e){toast('Tókst ekki að eyða')}};
+
+function renderPick(){
+ const f=(srv[cur.id]??cur.servings)/(cur.servings||1);
+ $('pickList').innerHTML=itemsOf(cur).map((x,k)=>x.t==='i'?`<li><label><input type="checkbox" data-k="${k}" ${have(x)?'':'checked'}><span>${esc(ingText(x,f))}${x.nb?' <em class="nb">á til</em>':inPan(x)?' <em class="nb pan">í búrinu</em>':''}</span></label></li>`:'').join('');
+ syncAll();
+}
+function syncAll(){const b=[...$('pickList').querySelectorAll('input')];$('pickAll').checked=b.length>0&&b.every(x=>x.checked);$('pickAll').indeterminate=!$('pickAll').checked&&b.some(x=>x.checked);$('pickGo').textContent=`Setja ${b.filter(x=>x.checked).length} á listann`}
+$('toShop').onclick=()=>{if(!cur)return;const p=$('pick');p.hidden=!p.hidden;if(!p.hidden)renderPick()};
+$('pickNo').onclick=()=>$('pick').hidden=true;
+$('pickAll').onchange=e=>{$('pickList').querySelectorAll('input').forEach(x=>x.checked=e.target.checked);syncAll()};
+$('pickList').addEventListener('change',syncAll);
+$('pickGo').onclick=async()=>{
+ if(!db||!cur)return;
+ if(!prof){toast('Veldu notanda fyrst');location.hash='notendur';return}
+ const f=(srv[cur.id]??cur.servings)/(cur.servings||1);
+ const its=itemsOf(cur);
+ const sel=[...$('pickList').querySelectorAll('input:checked')].map(x=>its[+x.dataset.k]);
+ if(!sel.length){toast('Ekkert valið');return}
+ const ops=[];
+ for(const i of sel){
+  const key=('i-'+slug(i.u+'-'+i.n)).slice(0,80);
+  const ex=shop.find(s=>s.id===key);
+  const add=i.q!=null?i.q*f:null;
+  const from=[...new Set([...(ex?.from||[]),cur.title])];
+  if(ex)ops.push(db.doc(SHOP+'/'+key).set({...ex.raw,q:ex.q!=null&&add!=null?ex.q+add:(ex.q??add),from,done:false}));
+  else ops.push(db.doc(SHOP+'/'+key).set({q:add,u:i.u||'',n:i.n,from,done:false,t:Date.now()}));
+ }
+ try{await Promise.all(ops);$('pick').hidden=true;toast(`${ops.length} hráefni komin á innkaupalistann`)}catch(e){toast('Tókst ekki að vista')}
+};
+
+/* ---------- pantry ---------- */
+function renderPan(){
+ const L=[...pantry].sort((a,b)=>a.n.localeCompare(b.n,'is'));
+ $('panChips').innerHTML=L.map(p=>`<span class="pchip">${esc(p.n)}<button data-pdel="${esc(p.id)}" aria-label="Taka úr búrinu">×</button></span>`).join('');
+ $('panChips').hidden=!L.length;$('panEmpty').hidden=L.length>0;
+ const names=[...new Set(recipes.flatMap(r=>ingsOf(r).map(i=>i.n.toLowerCase())))];
+ $('panList').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+ const common=['salt','pipar','sykur','hveiti','smjör','olía','ólífuolía','egg','mjólk','karrý','paprikuduft','lyftiduft','matarsódi','vanilludropar','kanill','hrísgrjón','pasta','hvítlauksrif','laukur','tómatpúrra','sítróna'];
+ const used=new Set(recipes.flatMap(r=>ingsOf(r).flatMap(i=>words(i.n).trim().split(' '))));
+ const sug=common.filter(c=>used.has(c)&&!pantry.some(p=>p.n.toLowerCase()===c));
+ $('panSugg').innerHTML=sug.map(c=>`<button data-padd="${esc(c)}">+ ${esc(c)}</button>`).join('');
+ $('panSuggWrap').hidden=!sug.length;
+}
+const panAdd=n=>{n=n.trim().toLowerCase();if(!n||!db)return;if(!prof){location.hash='notendur';return}if(pantry.some(p=>p.n.toLowerCase()===n)){toast('Er þegar í búrinu');return}
+ db.doc(PAN+'/p-'+slug(n).slice(0,60)).set({n,t:Date.now()}).catch(()=>toast('Tókst ekki að vista'))};
+$('panForm').addEventListener('submit',e=>{e.preventDefault();panAdd($('panNew').value);$('panNew').value=''});
+$('panSugg').addEventListener('click',e=>{const n=e.target.dataset.padd;if(n)panAdd(n)});
+$('panChips').addEventListener('click',e=>{const id=e.target.dataset.pdel;if(id)db?.doc(PAN+'/'+id).delete().catch(()=>toast('Tókst ekki að fjarlægja'))});
+
+/* ---------- shopping ---------- */
+function renderShop(){
+ const items=[...shop].sort((a,b)=>(a.done-b.done)||((a.t||0)-(b.t||0)));
+ $('shopList').innerHTML=items.map(s=>`<li><label><input type="checkbox" data-id="${esc(s.id)}" ${s.done?'checked':''}><span>${esc(ingText(s))}${s.from?.length?`<small>${esc(s.from.join(', '))}</small>`:''}</span></label><button class="x" data-del="${esc(s.id)}" aria-label="Fjarlægja">×</button></li>`).join('');
+ $('shopEmpty').hidden=items.length>0;$('shopList').hidden=!items.length;
+ const left=shop.filter(s=>!s.done).length;$('shopCount').textContent=left;
+}
+$('shopList').addEventListener('change',e=>{const id=e.target.dataset.id;if(id)db?.doc(SHOP+'/'+id).update({done:e.target.checked}).catch(()=>toast('Tókst ekki að vista'))});
+$('shopList').addEventListener('click',e=>{const id=e.target.dataset.del;if(id)db?.doc(SHOP+'/'+id).delete().catch(()=>toast('Tókst ekki að fjarlægja'))});
+$('addItemForm').addEventListener('submit',e=>{
+ e.preventDefault();const p=parseIng($('newItem').value);if(!p||!db)return;
+ db.doc(SHOP+'/m-'+Date.now().toString(36)).set({...p,from:[],done:false,t:Date.now()}).then(()=>{$('newItem').value=''}).catch(()=>toast('Tókst ekki að vista'));
+});
+$('clearDone').onclick=()=>Promise.all(shop.filter(s=>s.done).map(s=>db.doc(SHOP+'/'+s.id).delete())).catch(()=>toast('Villa'));
+$('clearAll').onclick=()=>{if($('clearAll').dataset.sure){delete $('clearAll').dataset.sure;$('clearAll').textContent='Tæma lista';Promise.all(shop.map(s=>db.doc(SHOP+'/'+s.id).delete())).catch(()=>toast('Villa'))}else{$('clearAll').dataset.sure=1;$('clearAll').textContent='Ýttu aftur til að tæma'}};
+$('copyShop').onclick=async()=>{const t=shop.filter(s=>!s.done).map(s=>'• '+ingText(s)).join('\n');try{await navigator.clipboard.writeText(t);toast('Listinn afritaður')}catch(e){toast('Ekki tókst að afrita')}};
+
+/* ---------- edit ---------- */
+function fillForm(r){
+ editing=r?r.id:null;
+
+ $('editTitle').textContent=r?'Breyta uppskrift':'Ný uppskrift';
+ $('fTitle').value=r?.title||'';$('fServ').value=r?.servings||4;$('fTags').value=(r?.tags||[]).join(', ');
+ $('fBody').value=itemsOf(r||{}).map(x=>x.t==='h'?x.h+':':x.t==='s'?x.s:ingLine(x)).join('\n');
+ $('fNote').value=r?.note||'';$('fTime').value=r?.time||'';$('fOven').value=r?.oven||'';
+}
+$('cancelEdit').onclick=()=>history.back();
+$('recForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!db){toast('Gagnagrunnur ekki tiltækur');return}
+ const title=$('fTitle').value.trim();if(!title)return;
+ const id=editing||((slug(title).slice(0,40)||'uppskrift')+'-'+Date.now().toString(36).slice(-4));
+ const doc={title,servings:Math.max(1,parseInt($('fServ').value)||1),
+  tags:$('fTags').value.split(',').map(s=>s.trim()).filter(Boolean),
+  items:$('fBody').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+   if(/^[-–•]\s*/.test(l)){const p=parseIng(l.replace(/^[-–•]\s*/,''));if(!p)return null;return p.h?{t:'h',h:p.h}:{t:'i',...p}}
+   if(/:$/.test(l))return{t:'h',h:l.slice(0,-1).trim()};
+   return{t:'s',s:l};
+  }).filter(Boolean),
+  note:$('fNote').value.trim(),time:$('fTime').value.trim(),oven:$('fOven').value.trim(),updated:Date.now()};
+ $('saveBtn').disabled=true;
+ try{await db.doc('recipes/'+id).set(doc);toast('Uppskrift vistuð');location.hash='r-'+id}catch(err){toast('Tókst ekki að vista'+(err?.message?': '+err.message:''))}
+ $('saveBtn').disabled=false;
+});
+
+/* ---------- routing ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ const view=h==='notendur'?'prof':!prof&&(h==='burid'||h==='innkaup')?'prof':h==='burid'?'pan':h==='innkaup'?'shop':h==='ny'||h.startsWith('breyta-')?'edit':h.startsWith('r-')?'recipe':'list';
+ for(const v of['list','recipe','shop','edit','pan','prof'])$('v-'+v).hidden=v!==view;
+ $('n-list').toggleAttribute('aria-current',view==='list'||view==='recipe');if(view==='list'||view==='recipe')$('n-list').setAttribute('aria-current','page');
+ view==='shop'?$('n-shop').setAttribute('aria-current','page'):$('n-shop').removeAttribute('aria-current');
+ view==='edit'&&!editingFromRoute(h)?$('n-new').setAttribute('aria-current','page'):$('n-new').removeAttribute('aria-current');
+ if(view==='recipe'){cur=recipes.find(r=>r.id===h.slice(2))||null;if(cur)renderRecipe();else if(recipes.length)$('rTitle').textContent='Uppskrift fannst ekki'}
+ if(view==='edit'&&location.hash!==route.lastEdit){route.lastEdit=location.hash;fillForm(h.startsWith('breyta-')?recipes.find(r=>r.id===h.slice(7)):null)}
+ if(view!=='edit')route.lastEdit='';
+ if(view==='shop')renderShop();
+ if(view==='pan')renderPan();
+ if(view==='prof'){managing=false;renderProfiles()}
+ view==='prof'?$('n-prof').setAttribute('aria-current','page'):$('n-prof').removeAttribute('aria-current');
+ view==='pan'?$('n-pan').setAttribute('aria-current','page'):$('n-pan').removeAttribute('aria-current');
+ $('pick').hidden=true;
+ window.scrollTo(0,0);
+}
+const editingFromRoute=h=>h.startsWith('breyta-');
+addEventListener('hashchange',route);
+route();
+
+/* ---------- profiles ---------- */
+const lsGet=()=>{try{return localStorage.getItem(LS)}catch(e){return null}};
+const lsSet=v=>{try{v?localStorage.setItem(LS,v):localStorage.removeItem(LS)}catch(e){}};
+function renderProfiles(){
+ $('profGrid').innerHTML=profiles.map(p=>`<div class="pf"><button class="pfb" data-pid="${esc(p.id)}" aria-label="Velja ${esc(p.name)}"><span class="av" style="background:${PCOL[(p.c??hash(p.id))%PCOL.length]}">${esc((p.name||'?').trim()[0]||'?')}</span><span class="pn">${esc(p.name)}</span></button>${managing?`<button class="pdel" data-pdel2="${esc(p.id)}">Eyða</button>`:''}</div>`).join('')
+  +`<div class="pf"><button class="pfb" id="profAddBtn"><span class="av add">+</span><span class="pn">Nýr notandi</span></button></div>`;
+ $('profManage').hidden=!profiles.length;$('profManage').textContent=managing?'Búið':'Stjórna notendum';
+ $('n-prof').innerHTML=prof?`<span class="avs" style="background:${PCOL[(prof.c??hash(prof.id))%PCOL.length]}">${esc(prof.name.trim()[0]||'?')}</span>${esc(prof.name)}`:'Veldu notanda';
+}
+function choose(pid){
+ const p=profiles.find(x=>x.id===pid);if(!p||!db)return;
+ prof=p;lsSet(pid);unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];shop=[];pantry=[];
+ SHOP='profiles/'+pid+'/shop';PAN='profiles/'+pid+'/pantry';
+ let first=true;
+ unsubs.push(db.collection(PAN).onSnapshot(snap=>{
+  pantry=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(first&&!snap.metadata?.fromCache){first=false;if(!pantry.length&&legacy.length)moveLegacy()}
+  renderPan();if(cur&&!$('v-recipe').hidden){renderRecipe();if(!$('pick').hidden)renderPick()}
+ },()=>{}));
+ unsubs.push(db.collection(SHOP).onSnapshot(snap=>{
+  shop=snap.docs.map(d=>{const x=d.data();return{id:d.id,...x,raw:{...x}}});renderShop();
+ },()=>{}));
+ renderProfiles();renderShop();renderPan();if(cur)renderRecipe();
+}
+async function moveLegacy(){
+ const L=legacy;legacy=[];
+ for(const x of L){try{await db.doc((x.kind==='pantry'?PAN:SHOP)+'/'+x.id).set(x.data);await db.doc(x.path).delete()}catch(e){}}
+ toast('Búrið þitt fluttist yfir á '+prof.name);
+}
+$('profGrid').addEventListener('click',async e=>{
+ const d=e.target.closest('[data-pdel2]');
+ if(d){const id=d.dataset.pdel2;if(d.dataset.sure){try{await db.doc('profiles/'+id).delete();if(prof?.id===id){prof=null;lsSet(null)}}catch(err){toast('Tókst ekki að eyða')}}else{d.dataset.sure=1;d.textContent='Viss?'}return}
+ if(e.target.closest('#profAddBtn')){$('profAdd').hidden=false;$('profName').focus();return}
+ const b=e.target.closest('[data-pid]');if(b&&!managing){choose(b.dataset.pid);location.hash='uppskriftir'}
+});
+$('profManage').onclick=()=>{managing=!managing;renderProfiles()};
+$('profAdd').addEventListener('submit',async e=>{
+ e.preventDefault();const name=$('profName').value.trim();if(!name||!db)return;
+ const id='u-'+Date.now().toString(36);
+ try{await db.doc('profiles/'+id).set({name,c:profiles.length%PCOL.length,t:Date.now()});$('profName').value='';$('profAdd').hidden=true;
+  const wait=setInterval(()=>{if(profiles.some(p=>p.id===id)){clearInterval(wait);choose(id);location.hash='uppskriftir'}},100);setTimeout(()=>clearInterval(wait),5000);
+ }catch(err){toast('Tókst ekki að búa til notanda')}
+});
+
+/* ---------- data ---------- */
+const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekki sótt uppskriftir. Reyndu að endurhlaða síðuna.'},10000);
+(async()=>{
+ const cfg=window.FIREBASE_CONFIG||{};
+ if(!window.firebase||!cfg.apiKey||/LÍMDU/.test(cfg.apiKey)){clearTimeout(timer);$('listMsg').textContent='Firebase er ekki tengt enn. Límdu stillingarnar þínar efst í index.html (sjá leiðbeiningar).';return}
+ try{
+  firebase.initializeApp(cfg);
+  try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}
+  await firebase.auth().signInAnonymously();
+  db=firebase.firestore();
+ }catch(e){clearTimeout(timer);$('listMsg').textContent='Gat ekki tengst Firebase: '+(e?.message||e);return}
+ let firstR=true;
+ db.collection('recipes').onSnapshot(snap=>{
+  clearTimeout(timer);
+  recipes=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderList();renderPan();
+  const h=location.hash.slice(1);
+  if(h.startsWith('r-')){cur=recipes.find(r=>r.id===h.slice(2))||null;if(cur)renderRecipe()}
+  if(h.startsWith('breyta-')&&!editing){route.lastEdit='';route()}
+  if(firstR&&!snap.metadata.fromCache){firstR=false;if(!recipes.length)seed()}
+ },e=>{clearTimeout(timer);$('listMsg').textContent='Villa við að sækja uppskriftir: '+(e?.message||'')});
+ let firstP=true;
+ db.collection('profiles').onSnapshot(snap=>{
+  profiles=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));
+  if(prof)prof=profiles.find(p=>p.id===prof.id)||null;
+  if(firstP&&!snap.metadata.fromCache){firstP=false;const saved=lsGet();if(saved&&profiles.some(p=>p.id===saved))choose(saved);else if(!/^(r-|breyta-|ny)/.test(location.hash.slice(1)))location.hash='notendur'}
+  renderProfiles();
+ },()=>{});
+})();
+/* fyrsta uppskriftin, sett inn einu sinni */
+async function seed(){
+ try{
+  const m=await db.doc('meta/seeded').get();if(m.exists)return;
+  await db.doc('recipes/kjuklingasupa-mommu').set(SEED);
+  await db.doc('meta/seeded').set({t:Date.now()});
+ }catch(e){}
+}
+const SEED={"title": "Kjúklingasúpan hennar mömmu", "servings": 6, "tags": ["Súpur", "Kjúklingur"], "note": "", "items": [{"s": "Skornar í bita, snöggsteiktar með salti og pipar og settar til hliðar á meðan súpan er löguð.", "t": "s"}, {"n": "kjúklingabringur", "q": 4, "t": "i", "u": ""}, {"s": "Brytjað niður, ekki mjög smátt, sett í pott og látið krauma í nokkrar mínútur.", "t": "s"}, {"n": "púrrulaukur", "q": 1, "t": "i", "u": ""}, {"n": "grænar paprikur", "q": 2, "t": "i", "u": ""}, {"n": "rauðar paprikur", "q": 2, "t": "i", "u": ""}, {"n": "hvítlauksrif", "q": 5, "t": "i", "u": ""}, {"s": "Restin sett út í pottinn og látið malla í smá stund.", "t": "s"}, {"n": "rjómaostur", "q": 400, "t": "i", "u": "gr."}, {"n": "stórir svínasúputeningar (Knorr)", "q": 3, "t": "i", "u": ""}, {"n": "stórir kjúklingateningar (Knorr)", "q": 2, "t": "i", "u": ""}, {"n": "matreiðslurjómi", "q": 1, "t": "i", "u": "peli"}, {"n": "vatn", "nb": true, "q": 1.4, "t": "i", "u": "l"}, {"n": "mjólk", "q": 4, "t": "i", "u": "dl"}, {"n": "lítil glerflaska chilisósa frá Heinz", "q": 1, "t": "i", "u": ""}, {"n": "karrý", "q": 2, "t": "i", "u": "tsk"}, {"n": "paprikuduft", "q": 2, "t": "i", "u": "tsk"}, {"n": "Salt", "q": null, "t": "i", "u": ""}, {"n": "Pipar", "q": null, "t": "i", "u": ""}, {"s": "Kjúklingabitarnir settir út í og látið malla í smá stund.", "t": "s"}], "updated": 1797876672890};
+}
+</script>
+</body>
+</html>
