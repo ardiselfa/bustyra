@@ -702,7 +702,7 @@ const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekk
   db=firebase.firestore();
  }catch(e){clearTimeout(timer);$('listMsg').textContent='Gat ekki tengst Firebase: '+(e?.message||e);return}
  let firstR=true;
- db.collection('recipes').onSnapshot(snap=>{
+ db.collection('recipes').onSnapshot({includeMetadataChanges:true},snap=>{
   clearTimeout(timer);
   recipes=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderList();renderPan();
@@ -712,10 +712,12 @@ const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekk
   if(firstR&&!snap.metadata.fromCache){firstR=false;importClaude()}
  },e=>{clearTimeout(timer);$('listMsg').textContent='Villa við að sækja uppskriftir: '+(e?.message||'')});
  let firstP=true;
- db.collection('profiles').onSnapshot(snap=>{
+ db.collection('profiles').onSnapshot({includeMetadataChanges:true},snap=>{
   profiles=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));
   if(prof)prof=profiles.find(p=>p.id===prof.id)||null;
-  if(firstP&&!snap.metadata.fromCache){firstP=false;const saved=lsGet();if(saved&&profiles.some(p=>p.id===saved))choose(saved);else if(!/^(r-|breyta-|ny)/.test(location.hash.slice(1)))location.hash='notendur'}
+  if(firstP){const saved=lsGet();
+   if(saved&&profiles.some(p=>p.id===saved)){firstP=false;choose(saved)}
+   else if(!snap.metadata.fromCache){firstP=false;if(!/^(r-|breyta-|ny)/.test(location.hash.slice(1)))location.hash='notendur'}}
   renderProfiles();
  },()=>{});
 })();
