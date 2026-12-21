@@ -221,7 +221,24 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 
 <style>
 #v-shop{padding:22px 0 70px}
-#v-shop .sdate{margin:6px 0 0;font-weight:800;color:var(--fern)}
+.shint{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.nb{--pg:light-dark(#fdf1ef,#2a2221);--rule:light-dark(#efcfcc,#45332f);--mg:light-dark(#E79897,#b97a79);position:relative;background:var(--pg);border-radius:8px 26px 26px 8px;padding:34px 22px 18px 70px;box-shadow:0 1px 0 var(--rule),0 14px 30px light-dark(rgba(201,128,101,.16),rgba(0,0,0,.35));max-width:820px}
+.nb::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:2px;background:var(--mg);opacity:.7}
+.nb::after{content:"";position:absolute;left:16px;top:24px;bottom:24px;width:18px;background:radial-gradient(circle at 9px 9px,var(--bg) 7px,transparent 7.5px) 0 0/18px 64px repeat-y}
+.nbtop{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-start;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid var(--mg)}
+.nbtop h2{font-family:"Gochi Hand",cursive;font-size:clamp(38px,6vw,52px);line-height:1}
+#v-shop .sdate{margin:4px 0 0;font-weight:800;color:var(--soft)}
+.nb .shop{background:none;border:0;border-radius:0;padding:0;margin:0}
+.nb .shop li{border-bottom:1.5px solid var(--rule);min-height:54px}
+.nb .shop li:last-child{border-bottom:1.5px solid var(--rule)}
+.nb .shop span{font-family:"Gochi Hand",cursive;font-size:23px;line-height:1.2}
+.nb .shop small{font-family:Nunito,system-ui,sans-serif;font-size:13px}
+.nbempty{margin:0;padding:16px 0;color:var(--soft);border-bottom:1.5px solid var(--rule)}
+.nbadd{display:flex;gap:8px;margin-top:12px}
+.nbadd input{flex:1;min-height:48px;padding:8px 4px;border:0;border-bottom:1.5px dashed var(--mg);background:transparent;font:23px "Gochi Hand",cursive}
+.nbadd input:focus-visible{outline:none;border-bottom-style:solid}
+@media(max-width:600px){.nb{padding:28px 14px 14px 46px}.nb::before{left:34px}.nb::after{left:8px;width:16px;background-size:16px 56px}}
+
 .hist{margin-top:40px}
 .hist h3{font-family:"Young Serif",serif;font-size:26px;margin-bottom:12px}
 .hi{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:10px}
@@ -247,14 +264,17 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .x{background:none;padding:0 8px;min-width:44px;color:var(--soft);font-size:20px}
 </style>
 <section id="v-shop" hidden>
- <h2>Innkaupalisti</h2>
- <p class="sdate" id="shopDate" hidden></p>
- <p style="color:var(--soft);margin:6px 0 0">Opnaðu uppskrift, veldu fjölda manns og ýttu á „Stofna innkaupalista“. Sömu hráefnin leggjast saman. Hver notandi á sinn eigin lista.</p>
- <form class="addrow" id="addItemForm"><input id="newItem" placeholder="Bæta við vöru, t.d. 1 l mjólk" aria-label="Ný vara"><button class="btn">Bæta við</button></form>
- <ul class="shop" id="shopList"></ul>
- <p class="empty" id="shopEmpty">Listinn er tómur.</p>
+ <p class="shint">Opnaðu uppskrift, veldu fjölda manns og ýttu á „Stofna innkaupalista“. Sömu hráefnin leggjast saman. Hver notandi á sinn eigin lista.</p>
+ <div class="nb">
+  <div class="nbtop">
+   <div><h2>Innkaupalisti</h2><p class="sdate" id="shopDate" hidden></p></div>
+   <button class="btn" id="doneShop">🧊 Komið í ísskápinn</button>
+  </div>
+  <ul class="shop" id="shopList"></ul>
+  <p class="nbempty" id="shopEmpty">Listinn er tómur. Bættu við vöru hér fyrir neðan eða úr uppskrift.</p>
+  <form class="nbadd" id="addItemForm"><input id="newItem" placeholder="+ Bæta við vöru, t.d. 1 l mjólk" aria-label="Ný vara"><button class="btn">Bæta við</button></form>
+ </div>
  <div class="actions">
-  <button class="btn" id="doneShop">🧊 Komið í ísskápinn</button>
   <button class="ghost" id="copyShop">📋 Afrita lista</button>
   <button class="ghost" id="mailShop">✉️ Senda í tölvupósti</button>
   <button class="ghost" id="shareShop" hidden>📤 Deila</button>
