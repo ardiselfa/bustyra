@@ -26,7 +26,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 <body>
 
 <style>
-header{background:var(--peony);padding:22px 0 0;overflow:hidden}
+header{background:var(--peony);padding:22px 0 0}
+header .wrap{position:relative}
 .top{display:flex;gap:18px;align-items:center;justify-content:space-between}
 header h1{font-family:"Gochi Hand","Young Serif",cursive;font-weight:400;font-size:clamp(60px,11vw,96px);line-height:.95}
 header{color:var(--on)}
@@ -38,6 +39,15 @@ nav{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
 nav a{flex:none;text-decoration:none;color:var(--on);font-weight:800;padding:12px 18px;border-radius:18px 18px 0 0}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
+.menubtn{display:none;margin-left:auto;background:none;min-width:48px;padding:0 10px;color:var(--on);border-radius:14px}
+.menubtn svg{width:26px;height:26px}
+.menubtn[aria-expanded=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:900px){nav .who{display:none}.menubtn{display:inline-flex;align-items:center;justify-content:center}}
+.menu{position:absolute;right:18px;top:100%;margin-top:6px;z-index:50;min-width:230px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:grid;gap:2px}
+.menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:800}
+.menu a:hover,.menu a:focus-visible{background:var(--fennel)}
+.mwho{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;font-weight:800}
+.mwho small{display:block;font-weight:600;color:var(--soft);font-size:12px}
 .avs{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
 .count{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--fern);color:light-dark(#fff,#1c1a19);font-size:13px;text-align:center}
 </style>
@@ -85,7 +95,13 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
    <a href="#innkaup" id="n-shop">Innkaupalisti<span class="count" id="shopCount">0</span></a>
    <a href="#burid" id="n-pan">Búrið</a>
    <a href="#notendur" id="n-prof" class="who">Veldu notanda</a>
+   <button class="menubtn" id="menuBtn" aria-label="Meira" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
+  <div class="menu" id="menu" hidden>
+   <div class="mwho" id="menuWho"></div>
+   <a href="#notendur">Skipta um notanda</a>
+   <a href="#ny">+ Ný uppskrift</a>
+  </div>
  </div>
 </header>
 
@@ -570,6 +586,14 @@ const editingFromRoute=h=>h.startsWith('breyta-');
 addEventListener('hashchange',route);
 route();
 
+/* ---------- menu ---------- */
+const closeMenu=()=>{$('menu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')};
+$('menuBtn').addEventListener('click',e=>{e.stopPropagation();const open=$('menu').hidden;$('menu').hidden=!open;$('menuBtn').setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('hashchange',closeMenu);
+
 /* ---------- profiles ---------- */
 const lsGet=()=>{try{return localStorage.getItem(LS)}catch(e){return null}};
 const lsSet=v=>{try{v?localStorage.setItem(LS,v):localStorage.removeItem(LS)}catch(e){}};
@@ -578,6 +602,7 @@ function renderProfiles(){
   +`<div class="pf"><button class="pfb" id="profAddBtn"><span class="av add">+</span><span class="pn">Nýr notandi</span></button></div>`;
  $('profManage').hidden=!profiles.length;$('profManage').textContent=managing?'Búið':'Stjórna notendum';
  $('n-prof').innerHTML=prof?`<span class="avs" style="background:${PCOL[(prof.c??hash(prof.id))%PCOL.length]}">${esc(prof.name.trim()[0]||'?')}</span>${esc(prof.name)}`:'Veldu notanda';
+ $('menuWho').innerHTML=prof?`<span class="avs" style="background:${PCOL[(prof.c??hash(prof.id))%PCOL.length]}">${esc(prof.name.trim()[0]||'?')}</span><span><small>Notandi</small>${esc(prof.name)}</span>`:'<span><small>Notandi</small>Enginn valinn</span>';
 }
 function choose(pid){
  const p=profiles.find(x=>x.id===pid);if(!p||!db)return;
