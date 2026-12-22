@@ -719,7 +719,7 @@ $('recForm').addEventListener('submit',async e=>{
 /* ---------- routing ---------- */
 function route(){
  const h=location.hash.slice(1);
- const view=h==='matsedill'?'menu':h==='notendur'?'prof':!prof&&(h==='burid'||h==='innkaup')?'prof':h==='burid'?'pan':h==='innkaup'?'shop':h==='ny'||h.startsWith('breyta-')?'edit':h.startsWith('r-')?'recipe':'list';
+ const view=h==='notendur'?'prof':!prof&&h==='matsedill'?'prof':h==='matsedill'?'menu':!prof&&(h==='burid'||h==='innkaup'||h==='matsedill')?'prof':h==='burid'?'pan':h==='innkaup'?'shop':h==='ny'||h.startsWith('breyta-')?'edit':h.startsWith('r-')?'recipe':'list';
  for(const v of['list','recipe','shop','edit','pan','prof','menu'])$('v-'+v).hidden=v!==view;
  view==='menu'?$('n-menu').setAttribute('aria-current','page'):$('n-menu').removeAttribute('aria-current');if(view==='menu')renderMenu();
  $('n-list').toggleAttribute('aria-current',view==='list'||view==='recipe');if(view==='list'||view==='recipe')$('n-list').setAttribute('aria-current','page');
@@ -745,10 +745,12 @@ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isoW=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
 let wk=mon(new Date()),menuDoc={},unsubMenu=null;
+const mpath=()=>'profiles/'+prof.id+'/menu/w-'+ymd(wk);
 function subscribeWeek(){
- if(!db)return;try{unsubMenu&&unsubMenu()}catch(e){}
+ try{unsubMenu&&unsubMenu()}catch(e){}
  menuDoc={};renderMenu();
- unsubMenu=db.doc('menu/w-'+ymd(wk)).onSnapshot(sn=>{menuDoc=sn.exists?sn.data():{};renderMenu()},()=>{});
+ if(!db||!prof)return;
+ unsubMenu=db.doc(mpath()).onSnapshot(sn=>{menuDoc=sn.exists?sn.data():{};renderMenu()},()=>{});
 }
 function renderMenu(){
  const end=addD(wk,6);
@@ -762,9 +764,9 @@ function renderMenu(){
   ${L.length?`<ul>${L.map((e,k)=>{const r=e.r&&recipes.find(x=>x.id===e.r);return `<li>${r?`<a class="mr" href="#r-${esc(r.id)}" style="--c:${PAL[hash(r.id)%PAL.length]}">${esc(r.title)}</a>`:`<span class="mx">${esc(e.title||'')}</span>`}<button class="x" data-mdel="${i}:${k}" aria-label="Fjarlægja">×</button></li>`}).join('')}</ul>`:'<p class="mempty">Ekkert ákveðið</p>'}
   <form class="madd" data-day="${i}"><input list="recList" placeholder="+ Uppskrift eða réttur" aria-label="Bæta við ${nm}"><button>Bæta við</button></form></div>`}).join('');
 }
-const saveDay=(i,L)=>db.doc('menu/w-'+ymd(wk)).set({['d'+i]:L},{merge:true}).catch(()=>toast('Tókst ekki að vista'));
+const saveDay=(i,L)=>db.doc(mpath()).set({['d'+i]:L},{merge:true}).catch(()=>toast('Tókst ekki að vista'));
 $('week').addEventListener('submit',e=>{
- e.preventDefault();const f=e.target.closest('.madd');if(!f||!db)return;
+ e.preventDefault();const f=e.target.closest('.madd');if(!f||!db)return;if(!prof){location.hash='notendur';return}
  const v=f.querySelector('input').value.trim();if(!v)return;
  const i=+f.dataset.day;const r=recipes.find(x=>x.title.toLowerCase()===v.toLowerCase());
  saveDay(i,[...(menuDoc['d'+i]||[]),r?{r:r.id,title:r.title}:{title:v}]);
@@ -809,6 +811,7 @@ function choose(pid){
  },()=>{}));
  unsubs.push(db.collection(HIST).onSnapshot(snap=>{histArr=snap.docs.map(d=>({id:d.id,...d.data()}));renderHist()},()=>{}));
  renderProfiles();renderShop();renderPan();if(cur)renderRecipe();
+ subscribeWeek();
 }
 async function moveLegacy(){
  const L=legacy;legacy=[];
@@ -840,7 +843,6 @@ const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekk
   try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}
   await firebase.auth().signInAnonymously();
   db=firebase.firestore();
- subscribeWeek();
  }catch(e){clearTimeout(timer);$('listMsg').textContent='Gat ekki tengst Firebase: '+(e?.message||e);return}
  let firstR=true;
  db.collection('recipes').onSnapshot({includeMetadataChanges:true},snap=>{
