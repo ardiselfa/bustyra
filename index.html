@@ -311,25 +311,33 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .wlab{text-align:center;min-width:150px}
 .wlab b{display:block;font-size:17px}
 .wlab small{color:var(--soft);font-size:14px}
-.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.day{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
-.day.today{border-color:var(--peony);box-shadow:0 0 0 3px light-dark(#fbe0df,#3a2a29)}
-.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.dh b{font-size:18px}
-.dh small{color:var(--soft);font-weight:700}
-.day.today .dh small::after{content:" · í dag";color:var(--peony)}
-.day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.day li{display:flex;align-items:center;gap:6px}
-.mr,.mx{flex:1;display:block;padding:9px 12px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--on)}
-.mr{background:var(--c)}
-.mr::before{content:"📖 ";font-size:14px}
-.mx{background:light-dark(#faf6ec,#26231e);color:var(--ink)}
-.day .x{min-width:36px}
-.madd{display:flex;gap:6px;margin-top:auto}
-.madd input{flex:1;min-width:0;min-height:42px;padding:6px 2px;border:0;border-bottom:1.5px dashed var(--line);background:transparent;font-size:16px}
-.madd input:focus-visible{outline:none;border-bottom:1.5px solid var(--fern)}
-.madd button{min-height:42px;padding:0 14px;background:var(--fennel);font-size:14px}
-.mempty{color:var(--soft);font-size:14px;margin:0}
+.week{display:grid;gap:16px;max-width:760px}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.day.today{border:2px solid var(--peony)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dh b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}
+.dh small{color:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+.day.today .dh small{color:var(--peony)}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 12px;border-radius:16px;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;color:var(--on)}
+.it .k{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none;font-size:15px}
+.it .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.it.tx{background:light-dark(#faf6ec,#2b2724);color:var(--ink)}
+.it .x{flex:none;min-width:40px;min-height:40px;background:none;color:var(--soft);font-size:20px;padding:0}
+.mempty{color:var(--soft);font-size:15px;margin:0}
+.madd2{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:none;padding:4px 2px;color:var(--fern);font-weight:800;font-size:16px}
+.madd2 i{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choose button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:16px;font-size:15px;font-weight:800;line-height:1.25;min-height:auto}
+.choose button span{font-size:24px}
+.ch-r{background:light-dark(#fbe0df,#3a2a29)}
+.ch-t{background:light-dark(#faf6ec,#2b2724);border:1.5px dashed var(--line)!important}
+.mpanel{display:flex;flex-direction:column;gap:10px}
+.mpanel input{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:300px;overflow:auto}
+.rgrid button{border-radius:14px;padding:14px 12px;font-weight:800;font-size:14px;line-height:1.25;text-align:left;color:var(--on);min-height:56px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow .ghost{min-height:40px;font-size:14px}
 </style>
 <section id="v-menu" hidden>
  <div class="mhead">
@@ -337,7 +345,6 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
   <div class="wnav"><button class="ghost" id="wPrev" aria-label="Fyrri vika">‹</button><div class="wlab" aria-live="polite"><b id="wTitle"></b><small id="wRange"></small></div><button class="ghost" id="wNext" aria-label="Næsta vika">›</button><button class="ghost" id="wToday" hidden style="font-size:14px">Þessi vika</button></div>
  </div>
  <div class="week" id="week"></div>
- <datalist id="recList"></datalist>
 </section>
 
 <section id="v-shop" hidden>
@@ -756,26 +763,36 @@ function subscribeWeek(){
  if(!db||!prof)return;
  unsubMenu=db.doc(mpath()).onSnapshot(sn=>{menuDoc=sn.exists?sn.data():{};renderMenu()},()=>{});
 }
+let mOpen=null,mMode=null;
 function renderMenu(){
  const end=addD(wk,6);
  $('wTitle').textContent='Vika '+isoW(wk);
  $('wRange').textContent=wk.getMonth()===end.getMonth()?`${wk.getDate()}.–${end.getDate()}. ${MON[end.getMonth()]}`:`${wk.getDate()}. ${MS[wk.getMonth()]} – ${end.getDate()}. ${MS[end.getMonth()]}`;
  $('wToday').hidden=ymd(wk)===ymd(mon(new Date()));
  const today=ymd(new Date());
- $('recList').innerHTML=recipes.map(r=>`<option value="${esc(r.title)}">`).join('');
- $('week').innerHTML=DAYS.map((nm,i)=>{const d=addD(wk,i);const L=menuDoc['d'+i]||[];
-  return `<div class="day${ymd(d)===today?' today':''}"><div class="dh"><b>${nm}</b><small>${d.getDate()}. ${MS[d.getMonth()]}</small></div>
-  ${L.length?`<ul>${L.map((e,k)=>{const r=e.r&&recipes.find(x=>x.id===e.r);return `<li>${r?`<a class="mr" href="#r-${esc(r.id)}" style="--c:${PAL[hash(r.id)%PAL.length]}">${esc(r.title)}</a>`:`<span class="mx">${esc(e.title||'')}</span>`}<button class="x" data-mdel="${i}:${k}" aria-label="Fjarlægja">×</button></li>`}).join('')}</ul>`:'<p class="mempty">Ekkert ákveðið</p>'}
-  <form class="madd" data-day="${i}"><input list="recList" placeholder="+ Uppskrift eða réttur" aria-label="Bæta við ${nm}"><button>Bæta við</button></form></div>`}).join('');
+ $('week').innerHTML=DAYS.map((nm,i)=>{const d=addD(wk,i);const L=menuDoc['d'+i]||[];const isT=ymd(d)===today;
+  const items=L.map((e,k)=>{const r=e.r&&recipes.find(x=>x.id===e.r);
+   return r?`<li><a class="it" href="#r-${esc(r.id)}" style="background:${PAL[hash(r.id)%PAL.length]}"><span class="k">📖</span><span class="nm">${esc(r.title)}</span><button class="x" data-mdel="${i}:${k}" aria-label="Fjarlægja">×</button></a></li>`
+   :`<li><div class="it tx"><span class="k">✏️</span><span class="nm">${esc(e.title||'')}</span><button class="x" data-mdel="${i}:${k}" aria-label="Fjarlægja">×</button></div></li>`}).join('');
+  let tail='';
+  if(mOpen===i&&mMode==='choose')tail=`<div class="choose"><button class="ch-r" data-mm="recipe:${i}"><span>📖</span>Velja uppskrift</button><button class="ch-t" data-mm="text:${i}"><span>✏️</span>Skrifa inn rétt</button></div><button class="ghost" data-mm="close" style="align-self:flex-start;min-height:40px;font-size:14px">Hætta við</button>`;
+  else if(mOpen===i&&mMode==='recipe')tail=`<div class="mpanel"><input type="search" class="rsearch" placeholder="Leita að uppskrift…" aria-label="Leita að uppskrift"><div class="rgrid">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'is')).map(r=>`<button data-pick="${i}:${esc(r.id)}" data-t="${esc(r.title.toLowerCase())}" style="background:${PAL[hash(r.id)%PAL.length]}">${esc(r.title)}</button>`).join('')||'<p class="mempty">Engar uppskriftir enn.</p>'}</div><div class="mrow"><button class="ghost" data-mm="close">Hætta við</button></div></div>`;
+  else if(mOpen===i&&mMode==='text')tail=`<form class="mpanel" data-mtext="${i}"><input placeholder="t.d. Pítsa eða Afgangar" aria-label="Nafn á rétti"><div class="mrow"><button class="btn">Vista</button><button type="button" class="ghost" data-mm="close">Hætta við</button></div></form>`;
+  else tail=`<button class="madd2" data-mm="choose:${i}"><i>+</i>Bæta við</button>`;
+  return `<div class="day${isT?' today':''}"><div class="dh"><b>${nm}</b><small>${isT?'í dag':d.getDate()+'. '+MS[d.getMonth()]}</small></div>${L.length?`<ul>${items}</ul>`:(mOpen===i?'':'<p class="mempty">Ekkert ákveðið enn</p>')}${tail}</div>`}).join('');
+ const f=$('week').querySelector('.rsearch, form[data-mtext] input');if(f)f.focus({preventScroll:true});
 }
 const saveDay=(i,L)=>db.doc(mpath()).set({['d'+i]:L},{merge:true}).catch(()=>toast('Tókst ekki að vista'));
-$('week').addEventListener('submit',e=>{
- e.preventDefault();const f=e.target.closest('.madd');if(!f||!db)return;if(!prof){location.hash='notendur';return}
- const v=f.querySelector('input').value.trim();if(!v)return;
- const i=+f.dataset.day;const r=recipes.find(x=>x.title.toLowerCase()===v.toLowerCase());
- saveDay(i,[...(menuDoc['d'+i]||[]),r?{r:r.id,title:r.title}:{title:v}]);
+$('week').addEventListener('click',e=>{
+ const del=e.target.closest('[data-mdel]');
+ if(del){e.preventDefault();e.stopPropagation();const[i,k]=del.dataset.mdel.split(':').map(Number);saveDay(i,(menuDoc['d'+i]||[]).filter((_,j)=>j!==k));return}
+ const mm=e.target.closest('[data-mm]');
+ if(mm){if(!prof){location.hash='notendur';return}const[m,i]=mm.dataset.mm.split(':');if(m==='close'){mOpen=null;mMode=null}else{mOpen=+i;mMode=m}renderMenu();return}
+ const pk=e.target.closest('[data-pick]');
+ if(pk){const[i,id]=pk.dataset.pick.split(':');const r=recipes.find(x=>x.id===id);if(!r)return;mOpen=null;mMode=null;saveDay(+i,[...(menuDoc['d'+i]||[]),{r:r.id,title:r.title}]);renderMenu()}
 });
-$('week').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(!b)return;const[i,k]=b.dataset.mdel.split(':').map(Number);saveDay(i,(menuDoc['d'+i]||[]).filter((_,j)=>j!==k))});
+$('week').addEventListener('input',e=>{if(!e.target.classList.contains('rsearch'))return;const q=e.target.value.trim().toLowerCase();e.target.closest('.mpanel').querySelectorAll('[data-pick]').forEach(b=>b.hidden=!!q&&!b.dataset.t.includes(q))});
+$('week').addEventListener('submit',e=>{const f=e.target.closest('[data-mtext]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const i=+f.dataset.mtext;mOpen=null;mMode=null;saveDay(i,[...(menuDoc['d'+i]||[]),{title:v}]);renderMenu()});
 $('wPrev').onclick=()=>{wk=addD(wk,-7);subscribeWeek()};
 $('wNext').onclick=()=>{wk=addD(wk,7);subscribeWeek()};
 $('wToday').onclick=()=>{wk=mon(new Date());subscribeWeek()};
@@ -852,7 +869,7 @@ const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekk
  db.collection('recipes').onSnapshot({includeMetadataChanges:true},snap=>{
   clearTimeout(timer);
   recipes=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderList();renderPan();
+  renderList();renderPan();if(!$('v-menu').hidden)renderMenu();
   const h=location.hash.slice(1);
   if(h.startsWith('r-')){cur=recipes.find(r=>r.id===h.slice(2))||null;if(cur)renderRecipe()}
   if(h.startsWith('breyta-')&&!editing){route.lastEdit='';route()}
