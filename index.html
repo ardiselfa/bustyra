@@ -256,6 +256,16 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .ib .ic svg{width:26px;height:26px}
 .ib:hover .ic{transform:scale(1.06)}
 .ib:active .ic{transform:scale(.94)}
+.slay{display:grid}
+.scol{max-width:460px}
+.scol #doneShop{width:100%;justify-content:center}
+@media(min-width:900px){
+ .slay{grid-template-columns:minmax(0,460px) max-content;gap:40px;align-items:start}
+ .slay .icons{flex-direction:column;justify-content:flex-start;gap:14px;margin-top:6px;max-width:none;position:sticky;top:24px}
+ .slay .ib{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;font-size:16px;padding:2px 16px 2px 2px;border-radius:99px}
+ .slay .ib .ic{width:52px;height:52px}
+ .slay .ib .ic svg{width:24px;height:24px}
+}
 
 @media(max-width:600px){.rcpt{padding:22px 16px 30px}}
 #doneShop{background:light-dark(#F1D77E,#d4b867);color:var(--on);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;font-size:20px;font-weight:800;box-shadow:0 4px 0 light-dark(#d9b95a,#a88f45);transition:transform .1s,box-shadow .1s}
@@ -290,6 +300,8 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 </style>
 <section id="v-shop" hidden>
  <p class="shint">Opnaðu uppskrift, veldu fjölda manns og ýttu á „Stofna innkaupalista“. Sömu hráefnin leggjast saman. Hver notandi á sinn eigin lista.</p>
+ <div class="slay">
+ <div class="scol">
  <div class="rwrap"><div class="rcpt" id="rcpt">
   <div class="rhd"><div class="rbrand">BÚSTÝRA</div><div class="rsub" id="shopDate">Innkaupalisti</div></div>
   <ul class="shop" id="shopList"></ul>
@@ -299,11 +311,13 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
   <div class="stamp" aria-hidden="true">✓ KEYPT</div>
  </div></div>
  <button class="btn" id="doneShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Innkaupum lokið</button>
+ </div>
  <div class="icons">
   <button class="ib" id="copyShop"><span class="ic" style="--c:light-dark(#D8EFD6,#a9c4a6);--f:#5c6f5d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>Afrita</button>
   <button class="ib" id="mailShop"><span class="ic" style="--c:light-dark(#fde7c7,#d4a76e);--f:#9a6a2c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Senda</button>
   <button class="ib" id="shareShop" hidden><span class="ic" style="--c:light-dark(#ede9d8,#a29d7c);--f:#6d6a4c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg></span>Deila</button>
   <button class="ib" id="clearAll"><span class="ic" style="--c:light-dark(#fbe0df,#b97a79);--f:#b5605f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span><span class="il">Tæma</span></button>
+ </div>
  </div>
  <div class="hist" id="histWrap" hidden>
   <h3>Fyrri innkaupalistar</h3>
