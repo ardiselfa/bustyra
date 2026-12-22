@@ -780,7 +780,7 @@ function renderMenu(){
   else if(mOpen===i&&mMode==='recipe')tail=`<div class="mpanel"><input type="search" class="rsearch" placeholder="Leita að uppskrift…" aria-label="Leita að uppskrift"><div class="rgrid">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'is')).map(r=>`<button data-pick="${i}:${esc(r.id)}" data-t="${esc(r.title.toLowerCase())}" style="background:${PAL[hash(r.id)%PAL.length]}">${esc(r.title)}</button>`).join('')||'<p class="mempty">Engar uppskriftir enn.</p>'}</div><div class="mrow"><button class="ghost" data-mm="close">Hætta við</button></div></div>`;
   else if(mOpen===i&&mMode==='text')tail=`<form class="mpanel" data-mtext="${i}"><input placeholder="t.d. Pítsa eða Afgangar" aria-label="Nafn á rétti"><div class="mrow"><button class="btn">Vista</button><button type="button" class="ghost" data-mm="close">Hætta við</button></div></form>`;
   else tail=`<button class="madd2" data-mm="choose:${i}"><i>+</i>Bæta við</button>`;
-  return `<div class="day${isT?' today':''}"><div class="dh"><b>${nm}</b><small>${isT?'í dag':d.getDate()+'. '+MS[d.getMonth()]}</small></div>${L.length?`<ul>${items}</ul>`:(mOpen===i?'':'<p class="mempty">Ekkert ákveðið enn</p>')}${tail}</div>`}).join('');
+  return `<div class="day${isT?' today':''}"><div class="dh"><b>${nm}</b><small>${isT?'í dag · ':''}${d.getDate()}. ${MON[d.getMonth()]}</small></div>${L.length?`<ul>${items}</ul>`:(mOpen===i?'':'<p class="mempty">Ekkert ákveðið enn</p>')}${tail}</div>`}).join('');
  const f=$('week').querySelector('.rsearch, form[data-mtext] input');if(f)f.focus({preventScroll:true});
 }
 const saveDay=(i,L)=>db.doc(mpath()).set({['d'+i]:L},{merge:true}).catch(()=>toast('Tókst ekki að vista'));
