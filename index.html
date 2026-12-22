@@ -99,6 +99,7 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
   </div>
   <nav aria-label="Valmynd">
    <a href="#uppskriftir" id="n-list">Uppskriftir</a>
+   <a href="#matsedill" id="n-menu">Matseðill</a>
    <a href="#innkaup" id="n-shop">Innkaupalisti<span class="count" id="shopCount">0</span></a>
    <a href="#burid" id="n-pan">Búrið</a>
    <a href="#notendur" id="n-prof" class="who">Veldu notanda</a>
@@ -298,6 +299,44 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .shop small{display:block;color:var(--soft);font-size:13px}
 .x{background:none;padding:0 8px;min-width:44px;color:var(--soft);font-size:20px}
 </style>
+<style>
+#v-menu{padding:22px 0 70px}
+.mhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mhead h2{font-family:"Gochi Hand",cursive;font-size:clamp(38px,6vw,52px);line-height:1}
+.wnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wnav .ghost{min-width:44px;padding:0 14px;font-size:18px}
+.wlab{text-align:center;min-width:150px}
+.wlab b{display:block;font-size:17px}
+.wlab small{color:var(--soft);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.day{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--peony);box-shadow:0 0 0 3px light-dark(#fbe0df,#3a2a29)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dh b{font-size:18px}
+.dh small{color:var(--soft);font-weight:700}
+.day.today .dh small::after{content:" · í dag";color:var(--peony)}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.day li{display:flex;align-items:center;gap:6px}
+.mr,.mx{flex:1;display:block;padding:9px 12px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--on)}
+.mr{background:var(--c)}
+.mr::before{content:"📖 ";font-size:14px}
+.mx{background:light-dark(#faf6ec,#26231e);color:var(--ink)}
+.day .x{min-width:36px}
+.madd{display:flex;gap:6px;margin-top:auto}
+.madd input{flex:1;min-width:0;min-height:42px;padding:6px 2px;border:0;border-bottom:1.5px dashed var(--line);background:transparent;font-size:16px}
+.madd input:focus-visible{outline:none;border-bottom:1.5px solid var(--fern)}
+.madd button{min-height:42px;padding:0 14px;background:var(--fennel);font-size:14px}
+.mempty{color:var(--soft);font-size:14px;margin:0}
+</style>
+<section id="v-menu" hidden>
+ <div class="mhead">
+  <h2>Matseðill</h2>
+  <div class="wnav"><button class="ghost" id="wPrev" aria-label="Fyrri vika">‹</button><div class="wlab" aria-live="polite"><b id="wTitle"></b><small id="wRange"></small></div><button class="ghost" id="wNext" aria-label="Næsta vika">›</button><button class="ghost" id="wToday" hidden style="font-size:14px">Þessi vika</button></div>
+ </div>
+ <div class="week" id="week"></div>
+ <datalist id="recList"></datalist>
+</section>
+
 <section id="v-shop" hidden>
  <p class="shint">Opnaðu uppskrift, veldu fjölda manns og ýttu á „Stofna innkaupalista“. Sömu hráefnin leggjast saman. Hver notandi á sinn eigin lista.</p>
  <div class="slay">
@@ -680,8 +719,9 @@ $('recForm').addEventListener('submit',async e=>{
 /* ---------- routing ---------- */
 function route(){
  const h=location.hash.slice(1);
- const view=h==='notendur'?'prof':!prof&&(h==='burid'||h==='innkaup')?'prof':h==='burid'?'pan':h==='innkaup'?'shop':h==='ny'||h.startsWith('breyta-')?'edit':h.startsWith('r-')?'recipe':'list';
- for(const v of['list','recipe','shop','edit','pan','prof'])$('v-'+v).hidden=v!==view;
+ const view=h==='matsedill'?'menu':h==='notendur'?'prof':!prof&&(h==='burid'||h==='innkaup')?'prof':h==='burid'?'pan':h==='innkaup'?'shop':h==='ny'||h.startsWith('breyta-')?'edit':h.startsWith('r-')?'recipe':'list';
+ for(const v of['list','recipe','shop','edit','pan','prof','menu'])$('v-'+v).hidden=v!==view;
+ view==='menu'?$('n-menu').setAttribute('aria-current','page'):$('n-menu').removeAttribute('aria-current');if(view==='menu')renderMenu();
  $('n-list').toggleAttribute('aria-current',view==='list'||view==='recipe');if(view==='list'||view==='recipe')$('n-list').setAttribute('aria-current','page');
  view==='shop'?$('n-shop').setAttribute('aria-current','page'):$('n-shop').removeAttribute('aria-current');
  if(view==='recipe'){cur=recipes.find(r=>r.id===h.slice(2))||null;if(cur)renderRecipe();else if(recipes.length)$('rTitle').textContent='Uppskrift fannst ekki'}
@@ -697,6 +737,43 @@ function route(){
 }
 const editingFromRoute=h=>h.startsWith('breyta-');
 addEventListener('hashchange',route);
+/* ---------- matseðill ---------- */
+const DAYS=['Mánudagur','Þriðjudagur','Miðvikudagur','Fimmtudagur','Föstudagur','Laugardagur','Sunnudagur'];
+const MS=['jan.','feb.','mars','apr.','maí','júní','júlí','ág.','sept.','okt.','nóv.','des.'];
+const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const isoW=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
+let wk=mon(new Date()),menuDoc={},unsubMenu=null;
+function subscribeWeek(){
+ if(!db)return;try{unsubMenu&&unsubMenu()}catch(e){}
+ menuDoc={};renderMenu();
+ unsubMenu=db.doc('menu/w-'+ymd(wk)).onSnapshot(sn=>{menuDoc=sn.exists?sn.data():{};renderMenu()},()=>{});
+}
+function renderMenu(){
+ const end=addD(wk,6);
+ $('wTitle').textContent='Vika '+isoW(wk);
+ $('wRange').textContent=wk.getMonth()===end.getMonth()?`${wk.getDate()}.–${end.getDate()}. ${MON[end.getMonth()]}`:`${wk.getDate()}. ${MS[wk.getMonth()]} – ${end.getDate()}. ${MS[end.getMonth()]}`;
+ $('wToday').hidden=ymd(wk)===ymd(mon(new Date()));
+ const today=ymd(new Date());
+ $('recList').innerHTML=recipes.map(r=>`<option value="${esc(r.title)}">`).join('');
+ $('week').innerHTML=DAYS.map((nm,i)=>{const d=addD(wk,i);const L=menuDoc['d'+i]||[];
+  return `<div class="day${ymd(d)===today?' today':''}"><div class="dh"><b>${nm}</b><small>${d.getDate()}. ${MS[d.getMonth()]}</small></div>
+  ${L.length?`<ul>${L.map((e,k)=>{const r=e.r&&recipes.find(x=>x.id===e.r);return `<li>${r?`<a class="mr" href="#r-${esc(r.id)}" style="--c:${PAL[hash(r.id)%PAL.length]}">${esc(r.title)}</a>`:`<span class="mx">${esc(e.title||'')}</span>`}<button class="x" data-mdel="${i}:${k}" aria-label="Fjarlægja">×</button></li>`}).join('')}</ul>`:'<p class="mempty">Ekkert ákveðið</p>'}
+  <form class="madd" data-day="${i}"><input list="recList" placeholder="+ Uppskrift eða réttur" aria-label="Bæta við ${nm}"><button>Bæta við</button></form></div>`}).join('');
+}
+const saveDay=(i,L)=>db.doc('menu/w-'+ymd(wk)).set({['d'+i]:L},{merge:true}).catch(()=>toast('Tókst ekki að vista'));
+$('week').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target.closest('.madd');if(!f||!db)return;
+ const v=f.querySelector('input').value.trim();if(!v)return;
+ const i=+f.dataset.day;const r=recipes.find(x=>x.title.toLowerCase()===v.toLowerCase());
+ saveDay(i,[...(menuDoc['d'+i]||[]),r?{r:r.id,title:r.title}:{title:v}]);
+});
+$('week').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(!b)return;const[i,k]=b.dataset.mdel.split(':').map(Number);saveDay(i,(menuDoc['d'+i]||[]).filter((_,j)=>j!==k))});
+$('wPrev').onclick=()=>{wk=addD(wk,-7);subscribeWeek()};
+$('wNext').onclick=()=>{wk=addD(wk,7);subscribeWeek()};
+$('wToday').onclick=()=>{wk=mon(new Date());subscribeWeek()};
+
 route();
 
 /* ---------- menu ---------- */
@@ -763,6 +840,7 @@ const timer=setTimeout(()=>{if(!recipes.length)$('listMsg').textContent='Gat ekk
   try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}
   await firebase.auth().signInAnonymously();
   db=firebase.firestore();
+ subscribeWeek();
  }catch(e){clearTimeout(timer);$('listMsg').textContent='Gat ekki tengst Firebase: '+(e?.message||e);return}
  let firstR=true;
  db.collection('recipes').onSnapshot({includeMetadataChanges:true},snap=>{
