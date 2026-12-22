@@ -129,6 +129,13 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 #first p:not(.big){font-size:clamp(18px,2vw,26px)}
 #first.hit{background:var(--c);color:var(--ink);animation:pop .28s}
 @keyframes pop{from{transform:scale(.94)}}
+#pick{flex:1;min-height:270px;border-radius:26px;background:var(--deep);padding:22px clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:10px}
+#pick h2{font-size:clamp(24px,3vw,36px)}
+#pick .o{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:64px;padding:8px 18px;background:var(--c);color:var(--ink);text-align:left;font-size:20px;line-height:1.2}
+#pick .o small{display:block;font-size:16px;font-weight:500}
+#pick .o .no{background:var(--deep);color:var(--cream);border-radius:10px;padding:6px 11px}
+#pick .o.z{background:var(--lift);color:var(--cream);box-shadow:inset 8px 0 var(--c)}
+#pick .txt{align-self:center;margin-top:auto}
 #ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #ctl button{min-height:58px;font-size:18px;padding-inline:8px}#ctl .go{grid-column:1/-1;min-height:68px;font-size:21px}
 #ctl2{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center}
@@ -157,6 +164,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
   <div id="stage">
     <div class="bar"><h1 id="qNo">Bjallan</h1><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="lamp">Lokað</span><a class="btn" href="#stig">Stigatafla</a></span></div>
     <div id="first" aria-live="assertive"><p class="big" id="fBig"></p><p id="fSub"></p></div>
+    <div id="pick" hidden></div>
     <div id="ctl">
       <button class="ok" id="bOk" type="button">Rétt, 2 stig</button>
       <button class="ok" id="bOk1" type="button">Rétt, 1 stig</button>
@@ -276,8 +284,8 @@ function playState(){
  const my=me.team,cur=S.cur,mine=buzzed===S.round&&S.round>0;
  if(S.done)return S.done===my?{b:'Rétt svar!',s:'Stig í hús.',win:1}:{b:team(S.done)?.name||'Annað lið',s:'var með rétt svar. Næsta spurning kemur bráðum.'};
  if(S.round>0&&(S.out||[]).includes(my))return{b:'Ekki rétt',s:'Liðið ykkar er búið að svara þessari.'};
- if(cur?.team===my)return{b:'Þið eigið svarið!',s:cur.uid===uid?'Þú varst á undan öllum.':cur.name+' ýtti fyrst.',win:1,t:'Svarið!'};
- if(mine)return failed?{b:'Náði ekki í gegn',s:'Ýttu aftur!',live:1}:cur?{b:team(cur.team)?.name||cur.name,s:'Þetta lið var á undan. Þið eruð í röðinni ef svarið er rangt.'}:{b:sent===S.round?'Komið!':'Sendi…',s:''};
+ if(cur?.team===my)return{b:'Þið eigið svarið!',s:(S.out||[]).length?(cur.uid===uid?'Nú er komið að þér.':cur.name?cur.name+' ýtti og á svarið.':'Nú er komið að ykkur.'):cur.uid===uid?'Þú varst á undan öllum.':cur.name+' ýtti fyrst.',win:1,t:'Svarið!'};
+ if(mine)return failed?{b:'Náði ekki í gegn',s:'Ýttu aftur!',live:1}:cur?{b:team(cur.team)?.name||cur.name,s:'Þetta lið á svarið. Þið eruð í röðinni ef það er rangt.'}:{b:sent===S.round?'Komið!':'Sendi…',s:S.choosing?'Stjórnandinn velur næsta lið.':''};
  if(!S.open||!S.round)return{b:'Bíddu aðeins',s:'Bjallan opnast þegar spurningin kemur.'};
  if(cur)return{b:team(cur.team)?.name||cur.name,s:'Þetta lið á svarið. Ýttu til að komast næst að.',live:1};
  return{b:'Veistu svarið?',s:'Vertu fyrst til að ýta.',live:1};
@@ -311,7 +319,7 @@ $('lockForm').addEventListener('submit',async e=>{
  const h=await hash($('pin').value.trim());
  try{
   const pin=await db.runTransaction(async tx=>{const d=await tx.get(main);if(d.exists)return d.data().pin;
-   tx.set(main,{pin:h,teams:[],pts:{},rows:0,round:0,q:0,open:false,cur:null,out:[],done:null});return h});
+   tx.set(main,{pin:h,teams:[],pts:{},rows:0,round:0,q:0,open:false,cur:null,out:[],pick:null,choosing:false,done:null});return h});
   if(pin!==h){$('lockErr').textContent='Rangt PIN-númer.';return}
   ls.set('pin',h);$('pin').value='';snd();render();
  }catch(err){$('lockErr').textContent='Tókst ekki: '+(err?.message||err)}
@@ -332,7 +340,7 @@ function startHost(){
 function stopHost(){if(!hostOn)return;hostOn=false;subs.forEach(u=>u());subs=[];unBuzz?.();unBuzz=null;buzzRound=-1;buzz=[]}
 /* fyrsta ýting hvers liðs, í réttri röð */
 function order(){const seen=new Set();return buzz.filter(b=>team(b.team)&&!seen.has(b.team)&&seen.add(b.team))}
-function leader(){return S.done?order().find(b=>b.team===S.done):order().find(b=>!(S.out||[]).includes(b.team))}
+function leader(){if(S.choosing)return;if(S.pick&&team(S.pick.team))return S.pick;return S.done?order().find(b=>b.team===S.done):order().find(b=>!(S.out||[]).includes(b.team))}
 function sync(){
  if(S.done||!S.round)return;const l=leader(),c=S.cur;
  if((l?.uid||null)===(c?.uid||null)&&(l?.team||null)===(c?.team||null))return;
@@ -341,13 +349,30 @@ function sync(){
 const save=d=>main.update(d).catch(oops);
 function oops(e){$('net').hidden=false;$('net').textContent='Villa: '+(e?.message||e);setTimeout(net,5000)}
 const sec=ms=>'+'+(ms/1000).toFixed(2).replace('.',',')+' s';
+/* eftir „Rangt“: stjórnandinn velur næsta lið; þau sem ýttu koma fyrst, í réttri röð */
+let pickN=-1;
+function renderPick(o){
+ if(!S.choosing){pickN=-1;return}
+ const q=o.filter(b=>!S.out.includes(b.team)),rest=S.teams.filter(t=>!S.out.includes(t.id)&&!q.some(b=>b.team===t.id));
+ if(pickN>=0&&q.length>pickN)ding();pickN=q.length;
+ html($('pick'),`<h2>${q.length||rest.length?'Hver má svara næst?':'Öll liðin hafa svarað'}</h2>`
+  +q.map((b,i)=>`<button type="button" class="o" data-t="${esc(b.team)}" style="--c:${col(team(b.team))}"><span class="no">${i+1}.</span><span>${esc(team(b.team).name)}<small>${esc(b.name)} ýtti${i?'':' næst á eftir'}</small></span><span class="t">${sec(b.ms-o[0].ms)}</span></button>`).join('')
+  +rest.map(t=>`<button type="button" class="o z" data-t="${esc(t.id)}" style="--c:${col(t)}"><span></span><span>${esc(t.name)}</span><small>Ýtti ekki</small></button>`).join('')
+  +'<button type="button" class="txt" data-undo="1">Hætta við „Rangt“</button>');
+}
+$('pick').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!S.choosing)return;
+ if(b.dataset.undo){const id=S.out[S.out.length-1],x=S.prev?.team===id?S.prev:null;heard=S.round+id;save({out:S.out.slice(0,-1),choosing:false,pick:x,cur:x});return}
+ const id=b.dataset.t,x=order().find(o=>o.team===id),w={uid:x?.uid||'',name:x?.name||'',team:id};
+ heard=S.round+id;save({pick:w,cur:w,choosing:false});
+});
 function renderHost(){
  if($('host').hidden||!S)return;
- const o=order(),l=leader(),T=S.teams||[],F=$('first');
+ const o=order(),l=leader(),T=S.teams||[],F=$('first');F.hidden=$('queue').hidden=!!S.choosing;$('pick').hidden=!S.choosing;
  $('qNo').textContent=S.q?'Spurning '+S.q:'Bjallan';
  $('lamp').textContent=S.open?'Bjallan er opin':'Bjallan er lokuð';$('lamp').classList.toggle('on',!!S.open);
- const key=l?S.round+l.uid:'';
- if(l){F.style.setProperty('--c',col(team(l.team)));big($('fBig'),team(l.team).name);$('fSub').textContent=S.done?l.name+' svaraði rétt':l.name+(o[0]===l?' ýtti fyrst':' er næst í röðinni')}
+ const key=l?S.round+l.team:'';renderPick(o);
+ if(l){F.style.setProperty('--c',col(team(l.team)));big($('fBig'),team(l.team).name);$('fSub').textContent=S.done?(l.name||'Liðið')+' svaraði rétt':!l.name?'Á svarréttinn':l.name+(o[0]?.uid===l.uid?' ýtti fyrst':' á svarréttinn')}
  else{big($('fBig'),!T.length?'Búðu til liðin':!S.q?'Allt klárt':S.open?'Bíð eftir bjöllu…':'Lokað');
   $('fSub').textContent=!T.length?'Bættu við að minnsta kosti tveimur liðum.':!S.q?(players.length===1?'1 keppandi skráður.':players.length+' keppendur skráðir.'):S.open?(o.length?'Ekkert lið eftir í röðinni.':''):'Opnaðu bjölluna eða farðu í næstu spurningu.'}
  F.classList.toggle('hit',!!l);
@@ -361,12 +386,12 @@ function renderHost(){
   +(openTeam===t.id?`<form class="ed" data-t="${id}"><input type="text" id="rename" maxlength="28" value="${esc(t.name)}" aria-label="Nafn liðs"><button class="ok">Vista</button><button type="button" data-a="del" data-t="${id}">Eyða liði</button></form>`:'')
   +`<div class="pl">${pl.length?pl.map(p=>openTeam===t.id?`<button type="button" data-a="kick" data-p="${esc(p.id)}">${esc(p.name)} ✕</button>`:`<span>${esc(p.name)}</span>`).join(openTeam===t.id?'':'<span>·</span>'):'<span>Enginn skráður enn</span>'}</div></div>`}).join(''));
 }
-$('bNext').onclick=()=>{snd();save({round:S.round+1,q:S.q+1,open:true,cur:null,out:[],done:null})};
-$('bRe').onclick=()=>save({...(S.done?{['pts.q'+S.q+'.'+S.done]:0}:{}),round:S.round+1,open:true,cur:null,out:[],done:null});
+$('bNext').onclick=()=>{snd();save({round:S.round+1,q:S.q+1,open:true,cur:null,out:[],pick:null,choosing:false,done:null})};
+$('bRe').onclick=()=>save({...(S.done?{['pts.q'+S.q+'.'+S.done]:0}:{}),round:S.round+1,open:true,cur:null,out:[],pick:null,choosing:false,done:null});
 $('bOpen').onclick=()=>save({open:!S.open});
 const right=n=>{const l=leader();if(!l||S.done)return;save({done:l.team,open:false,cur:{uid:l.uid,name:l.name,team:l.team},['pts.q'+S.q+'.'+l.team]:n})};
 $('bOk').onclick=()=>right(2);$('bOk1').onclick=()=>right(1);
-$('bNo').onclick=()=>{const l=leader();if(!l||S.done)return;const out=[...(S.out||[]),l.team],n=order().find(b=>!out.includes(b.team));save({out,cur:n?{uid:n.uid,name:n.name,team:n.team}:null})};
+$('bNo').onclick=()=>{const l=leader();if(!l||S.done)return;save({out:[...(S.out||[]),l.team],prev:{uid:l.uid||'',name:l.name||'',team:l.team},pick:null,choosing:true,cur:null})};
 /* ---------- stigatafla ---------- */
 function renderBoard(){
  if($('board').hidden||!S)return;
@@ -401,7 +426,7 @@ $('teams').addEventListener('click',e=>{
 $('teams').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.t,name=e.target.querySelector('input').value.trim();if(!name)return;openTeam=null;document.activeElement.blur();editTeams(T=>T.map(t=>t.id===id?{...t,name}:t));renderHost()});
 function sure(b,f){if(b.dataset.sure){f();return}b.dataset.sure=1;const o=b.textContent;b.textContent='Ertu viss?';setTimeout(()=>{delete b.dataset.sure;b.textContent=o},3000)}
 $('bReset').onclick=e=>sure(e.currentTarget,async()=>{
- try{await main.update({pts:{},rows:0,round:S.round+1,q:0,open:false,cur:null,out:[],done:null});
+ try{await main.update({pts:{},rows:0,round:S.round+1,q:0,open:false,cur:null,out:[],pick:null,choosing:false,done:null});
   for(const c of ['buzzes','players']){const s=await main.collection(c).get();for(let i=0;i<s.docs.length;i+=400){const w=db.batch();s.docs.slice(i,i+400).forEach(d=>w.delete(d.ref));await w.commit()}}
  }catch(err){oops(err)}});
 const here=()=>location.href.split('#')[0].replace(/index\.html$/,'');
