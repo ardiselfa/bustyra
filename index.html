@@ -233,7 +233,11 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
 .nbook::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:2px;background:var(--mg);opacity:.7}
 .nbook::after{content:"";position:absolute;left:16px;top:24px;bottom:24px;width:18px;background:radial-gradient(circle at 9px 9px,light-dark(#eadbd8,#1c1a19) 7px,transparent 7.5px) 0 0/18px 64px repeat-y}
 .nbtop{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-start;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid var(--mg)}
-#doneShop{background:light-dark(#F1D77E,#d4b867);color:var(--on)}
+#doneShop{background:light-dark(#F1D77E,#d4b867);color:var(--on);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;font-size:20px;font-weight:800;box-shadow:0 4px 0 light-dark(#d9b95a,#a88f45);transition:transform .1s,box-shadow .1s}
+#doneShop svg{width:24px;height:24px}
+#doneShop:hover{transform:translateY(-1px)}
+#doneShop:active{transform:translateY(3px);box-shadow:0 1px 0 light-dark(#d9b95a,#a88f45)}
+@media(max-width:600px){#doneShop{width:100%;justify-content:center}}
 .nbtop h2{font-family:"Gochi Hand",cursive;font-size:clamp(38px,6vw,52px);line-height:1}
 #v-shop .sdate{margin:4px 0 0;font-weight:800;color:var(--soft)}
 .nbook .shop{background:none;border:0;border-radius:0;padding:0;margin:0}
@@ -276,7 +280,7 @@ nav .who{margin-left:auto;display:flex;align-items:center;gap:8px}
  <div class="nbook">
   <div class="nbtop">
    <div><h2>Innkaupalisti</h2><p class="sdate" id="shopDate" hidden></p></div>
-   <button class="btn" id="doneShop">🧊 Komið í ísskápinn</button>
+   <button class="btn" id="doneShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keypt</button>
   </div>
   <ul class="shop" id="shopList"></ul>
   <p class="nbempty" id="shopEmpty">Listinn er tómur. Bættu við vöru hér fyrir neðan eða úr uppskrift.</p>
@@ -573,7 +577,7 @@ function renderShop(){
 function renderHist(){
  const H=[...histArr].sort((a,b)=>(b.created||0)-(a.created||0));
  $('histWrap').hidden=!H.length;
- $('histList').innerHTML=H.map(h=>`<details class="hi"><summary><span><b>Innkaupalisti ${esc(dstr(h.created))}</b><br><small>${(h.items||[]).length} vörur · komið í ísskápinn ${esc(dstr(h.done))}</small></span></summary><ul>${(h.items||[]).map(i=>`<li>${esc(ingText(i))}</li>`).join('')}</ul><div class="actions"><button class="ghost" data-reuse="${esc(h.id)}">↺ Nota aftur</button><button class="ghost" data-hdel="${esc(h.id)}">Eyða</button></div></details>`).join('');
+ $('histList').innerHTML=H.map(h=>`<details class="hi"><summary><span><b>Innkaupalisti ${esc(dstr(h.created))}</b><br><small>${(h.items||[]).length} vörur · keypt ${esc(dstr(h.done))}</small></span></summary><ul>${(h.items||[]).map(i=>`<li>${esc(ingText(i))}</li>`).join('')}</ul><div class="actions"><button class="ghost" data-reuse="${esc(h.id)}">↺ Nota aftur</button><button class="ghost" data-hdel="${esc(h.id)}">Eyða</button></div></details>`).join('');
 }
 $('doneShop').onclick=async()=>{
  if(!db||!prof||!shop.length)return;
