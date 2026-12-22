@@ -463,7 +463,7 @@ function renderList(){
  const q=$('q').value.trim().toLowerCase();
  const list=recipes.filter(r=>(!tag||(r.tags||[]).includes(tag))&&(!q||(r.title+' '+(r.tags||[]).join(' ')+' '+ingsOf(r).map(i=>i.n).join(' ')).toLowerCase().includes(q)))
   .sort((a,b)=>a.title.localeCompare(b.title,'is'));
- $('grid').innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><div class="art" style="background:${PAL[hash(r.id)%PAL.length]}">${esc(r.title.trim()[0]||'?')}${r.time?`<span class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg>${esc(r.time)}</span>`:''}</div><div class="body"><h3>${esc(r.title)}</h3><small>${r.servings?esc(r.servings)+' manns · ':''}${ingsOf(r).length} hráefni${(r.tags||[]).length?' · '+esc(r.tags.join(', ')):''}</small></div></a>`).join('');
+ $('grid').innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><div class="art" style="background:${PAL[hash(r.id)%PAL.length]}">${esc(r.title.trim()[0]||'?')}${r.time?`<span class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg>${esc(r.time)}</span>`:''}</div><div class="body"><h3>${esc(r.title)}</h3><small>${r.servings?esc(r.servings)+' manns · ':''}${ingsOf(r).length} hráefni</small></div></a>`).join('');
  const msg=$('listMsg');
  if(!db&&!recipes.length)return;
  msg.hidden=list.length>0;
